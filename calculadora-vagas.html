@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Vagas Legislativas</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b;min-height:100vh}
+
+/* ── Header ── */
+header{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+header h1{font-size:1.15rem;font-weight:700;letter-spacing:-.3px}
+header .sub{font-size:.75rem;opacity:.75;margin-top:2px}
+.header-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 12px;font-size:.7rem;font-weight:600}
+
+/* ── Layout ── */
+.layout{display:grid;grid-template-columns:420px 1fr;min-height:calc(100vh - 56px)}
+
+/* ── Left Panel ── */
+.panel-left{background:#fff;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;overflow:hidden}
+.panel-left-inner{flex:1;overflow-y:auto;padding:16px}
+.panel-left-inner::-webkit-scrollbar{width:5px}
+.panel-left-inner::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
+
+/* ── Right Panel ── */
+.panel-right{padding:20px;overflow-y:auto}
+
+/* ── Section Headers ── */
+.sec-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:#e2e8f0}
+
+/* ── Election Config ── */
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.fg{display:flex;flex-direction:column;gap:3px}
+label.fl{font-size:.72rem;font-weight:600;color:#475569}
+input[type=text],input[type=number]{padding:7px 10px;border:1.5px solid #e2e8f0;border-radius:7px;font-size:.85rem;color:#0f172a;width:100%;transition:border .15s,box-shadow .15s;background:#fafbfc}
+input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12);background:#fff}
+
+/* ── Party Cards ── */
+.party-card{border:1.5px solid #e2e8f0;border-radius:10px;margin-bottom:10px;overflow:hidden;transition:opacity .2s,border-color .2s}
+.party-card.excluded{opacity:.45;border-color:#fca5a5}
+.party-header{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.color-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.party-name-input{flex:1;border:none;background:transparent;font-size:.88rem;font-weight:700;color:#0f172a;padding:0}
+.party-name-input:focus{outline:none;background:#fff;border:1.5px solid #e2e8f0;border-radius:5px;padding:2px 6px}
+.exclude-wrap{display:flex;align-items:center;gap:4px;cursor:pointer}
+.exclude-wrap input[type=checkbox]{accent-color:#ef4444;cursor:pointer;width:14px;height:14px}
+.exclude-wrap span{font-size:.68rem;font-weight:600;color:#ef4444;white-space:nowrap}
+.btn-remove{background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1rem;line-height:1;padding:2px 4px;border-radius:4px;transition:color .15s,background .15s}
+.btn-remove:hover{color:#ef4444;background:#fef2f2}
+.party-body{padding:12px}
+.votes-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.votes-row label.fl{white-space:nowrap;flex-shrink:0}
+.votes-row input{width:140px}
+.auto-sum-wrap{display:flex;align-items:center;gap:4px;margin-left:4px}
+.auto-sum-wrap input[type=checkbox]{accent-color:#3b82f6;cursor:pointer}
+.auto-sum-wrap span{font-size:.68rem;color:#64748b}
+.cands-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:6px}
+.cand-row{display:flex;gap:6px;align-items:center;margin-bottom:5px}
+.cand-row input:first-of-type{flex:1}
+.cand-row input:nth-of-type(2){width:90px}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:none;border-radius:7px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-primary{background:#1d4ed8;color:#fff}
+.btn-primary:hover{background:#1e40af}
+.btn-outline{background:transparent;color:#475569;border:1.5px solid #e2e8f0}
+.btn-outline:hover{background:#f1f5f9;border-color:#cbd5e1}
+.btn-xs{padding:3px 8px;font-size:.72rem;border-radius:5px}
+.btn-ghost{background:transparent;border:none;color:#94a3b8;cursor:pointer;padding:3px 7px;border-radius:5px;font-size:.72rem;font-weight:600;transition:all .15s}
+.btn-ghost:hover{background:#fef2f2;color:#ef4444}
+
+/* ── Calc button ── */
+.calc-footer{padding:12px 16px;border-top:1px solid #e2e8f0;background:#fff}
+.btn-calc{width:100%;padding:12px;background:linear-gradient(135deg,#059669,#047857);color:#fff;border:none;border-radius:9px;font-size:.95rem;font-weight:700;cursor:pointer;transition:opacity .15s;letter-spacing:.3px}
+.btn-calc:hover{opacity:.92}
+.btn-calc:active{transform:scale(.99)}
+
+/* ── Results ── */
+.empty{text-align:center;padding:80px 20px;color:#94a3b8}
+.empty h3{font-size:1rem;font-weight:600;margin-bottom:6px}
+.empty p{font-size:.83rem}
+
+.res-title{margin-bottom:16px}
+.res-title h2{font-size:1.1rem;font-weight:800;color:#0f172a}
+.res-title .meta{font-size:.78rem;color:#64748b;margin-top:3px}
+
+/* ── Stat Cards ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #f1f5f9}
+.stat-val{font-size:1.5rem;font-weight:800;color:#1d4ed8}
+.stat-label{font-size:.7rem;color:#64748b;margin-top:2px;font-weight:600}
+.stat-sub{font-size:.65rem;color:#94a3b8;margin-top:1px}
+
+/* ── Card ── */
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #f1f5f9}
+.card-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#64748b;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f1f5f9}
+
+/* ── Tables ── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+thead th{background:#1e3a8a;color:#fff;padding:8px 10px;text-align:left;font-size:.72rem;font-weight:700;white-space:nowrap}
+thead th:not(:first-child){text-align:right}
+tbody td{padding:7px 10px;border-bottom:1px solid #f8fafc;vertical-align:middle}
+tbody td:not(:first-child){text-align:right}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f8fafc}
+.td-party{display:flex;align-items:center;gap:7px;font-weight:600}
+
+/* D'Hondt table specifics */
+.dhondt-tbl thead th{font-size:.67rem;padding:6px 8px}
+.dhondt-tbl tbody td{font-size:.76rem;padding:5px 8px}
+.dhondt-tbl tbody td:first-child{text-align:left;font-weight:600;white-space:nowrap}
+.winner-cell{background:#d1fae5 !important;color:#065f46;font-weight:800}
+.winner-cell::after{content:' ★'}
+.total-cell{background:#eff6ff;color:#1d4ed8;font-weight:800}
+
+/* ── Badges ── */
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.7rem;font-weight:700}
+.b-blue{background:#dbeafe;color:#1e40af}
+.b-green{background:#d1fae5;color:#065f46}
+.b-gray{background:#f1f5f9;color:#475569}
+.b-red{background:#fee2e2;color:#991b1b}
+
+/* ── Elected Grid ── */
+.elected-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.e-card{background:#f8fafc;border-radius:9px;padding:12px;border-left:4px solid transparent}
+.e-card-name{font-size:.78rem;font-weight:800;margin-bottom:2px;color:#0f172a}
+.e-card-seats{font-size:.68rem;color:#64748b;margin-bottom:8px}
+.e-cand{display:flex;justify-content:space-between;padding:3px 0;font-size:.76rem;border-bottom:1px solid #e2e8f0}
+.e-cand:last-child{border-bottom:none}
+.e-cand-votes{color:#64748b;font-size:.7rem}
+
+/* ── Excluded Banner ── */
+.excluded-banner{background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:.78rem;color:#7f1d1d}
+.excluded-banner strong{display:block;margin-bottom:4px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+
+/* ── Legend ── */
+.legend{font-size:.7rem;color:#94a3b8;margin-top:8px}
+
+/* ── Scenario tags ── */
+.scenario-tag{display:inline-flex;align-items:center;gap:5px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:20px;padding:4px 10px;font-size:.72rem;font-weight:600;color:#1d4ed8;margin-bottom:14px}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .panel-left{max-height:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>⚖ Calculadora de Vagas Legislativas</h1>
+    <div class="sub">Sistema Proporcional — Método D'Hondt · Código Eleitoral Art. 106</div>
+  </div>
+  <div class="header-badge">TSE 2024</div>
+</header>
+
+<div class="layout">
+
+  <!-- ══ LEFT PANEL ══ -->
+  <div class="panel-left">
+    <div class="panel-left-inner" id="leftPanel">
+
+      <!-- ══ TSE SEARCH ══ -->
+      <div class="sec-label">Buscar no TSE (automático)</div>
+      <div id="tseBox" style="background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:9px;padding:12px;margin-bottom:14px">
+        <div style="font-size:.72rem;color:#0369a1;margin-bottom:8px;font-weight:600">
+          Preenche o formulário automaticamente com dados do TSE 2024
+        </div>
+        <div style="display:grid;grid-template-columns:80px 1fr;gap:8px;margin-bottom:8px">
+          <div class="fg">
+            <label class="fl">UF</label>
+            <select id="tse_uf" style="padding:7px 8px;border:1.5px solid #e2e8f0;border-radius:7px;font-size:.83rem;width:100%;background:#fff">
+              <option value="">UF</option>
+              <option>AC</option><option>AL</option><option>AM</option><option>AP</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MG</option><option>MS</option>
+              <option>MT</option><option>PA</option><option>PB</option><option>PE</option>
+              <option>PI</option><option>PR</option><option>RJ</option><option>RN</option>
+              <option>RO</option><option>RR</option><option>RS</option><option>SC</option>
+              <option>SE</option><option>SP</option><option>TO</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="fl">Município</label>
+            <input type="text" id="tse_mun" list="tse_mun_list" placeholder="Digite o município..." style="text-transform:uppercase">
+            <datalist id="tse_mun_list"></datalist>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="btn btn-xs" onclick="carregarDoTSE().then(()=>calculate())" style="background:#059669;color:#fff;flex:1;padding:9px;border:none;border-radius:7px;font-weight:700;cursor:pointer;font-size:.82rem">
+            ⬇▶ Carregar + Calcular
+          </button>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.68rem;color:#475569;cursor:pointer;white-space:nowrap">
+            <input type="checkbox" id="tse_incluir_cands" checked style="accent-color:#0369a1"> Com candidatos
+          </label>
+        </div>
+        <div id="tseStatus" style="margin-top:8px;font-size:.73rem;display:none"></div>
+        <div id="tseSetupMsg" style="margin-top:8px;font-size:.71rem;color:#7c3aed;display:none;background:#f5f3ff;border-radius:6px;padding:8px">
+          ⚠ Dados não encontrados.<br>Execute no terminal:<br>
+          <code style="background:#ede9fe;border-radius:4px;padding:2px 6px;font-size:.75rem">python preparar_dados_tse.py</code>
+        </div>
+      </div>
+
+      <div class="sec-label">Configuração</div>
+      <div class="config-grid">
+        <div class="fg"><label class="fl">Município</label><input type="text" id="municipio" placeholder="Ex: Ananindeua"></div>
+        <div class="fg"><label class="fl">UF</label><input type="text" id="estado" placeholder="PA" maxlength="2" style="text-transform:uppercase"></div>
+        <div class="fg"><label class="fl">Cargo</label><input type="text" id="cargo" value="Vereador"></div>
+        <div class="fg"><label class="fl">Cadeiras em disputa</label><input type="number" id="cadeiras" placeholder="25" min="1" max="55"></div>
+      </div>
+
+      <div class="sec-label" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span>Partidos / Federações</span>
+        <div style="flex:none">
+          <button class="btn btn-outline btn-xs" onclick="addParty()" style="margin-right:4px">＋ Partido</button>
+          <button class="btn btn-outline btn-xs" onclick="importFromText()" title="Colar dados em lote">⬇ Importar</button>
+        </div>
+      </div>
+
+      <div id="partiesContainer">
+        <div style="text-align:center;padding:20px 0;color:#94a3b8;font-size:.83rem">
+          Nenhum partido adicionado.<br>Clique em <strong>＋ Partido</strong> para começar.
+        </div>
+      </div>
+
+    </div><!-- /panel-left-inner -->
+
+    <div class="calc-footer">
+      <button class="btn-calc" onclick="calculate()">▶&nbsp; CALCULAR RESULTADO</button>
+    </div>
+  </div>
+  <!-- /LEFT -->
+
+  <!-- ══ RIGHT PANEL ══ -->
+  <div class="panel-right" id="rightPanel">
+    <div class="empty" id="emptyState">
+      <div style="font-size:2.5rem;margin-bottom:12px">📊</div>
+      <h3>Nenhum cálculo realizado</h3>
+      <p>Informe os partidos e clique em <strong>Calcular Resultado</strong></p>
+    </div>
+    <div id="resultsContainer" style="display:none"></div>
+  </div>
+  <!-- /RIGHT -->
+
+</div><!-- /layout -->
+
+<!-- ══ IMPORT MODAL ══ -->
+<div id="importModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center" onclick="closeImport(event)">
+  <div style="background:#fff;border-radius:12px;padding:24px;width:500px;max-width:95vw" onclick="event.stopPropagation()">
+    <h3 style="font-size:.9rem;font-weight:700;margin-bottom:8px">Importar partidos em lote</h3>
+    <p style="font-size:.75rem;color:#64748b;margin-bottom:12px">Cole os dados no formato:<br><code style="background:#f1f5f9;padding:2px 6px;border-radius:4px">PARTIDO;VOTOS</code> (uma linha por partido)</p>
+    <textarea id="importText" style="width:100%;height:140px;border:1.5px solid #e2e8f0;border-radius:7px;padding:10px;font-size:.82rem;resize:vertical" placeholder="MDB;38332&#10;PSB;36955&#10;FEDERAÇÃO PSDB;30747"></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+      <button class="btn btn-outline" onclick="closeImport()">Cancelar</button>
+      <button class="btn btn-primary" onclick="doImport()">Importar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════════════════
+const COLORS = [
+  '#1d4ed8','#059669','#7c3aed','#dc2626','#d97706',
+  '#0891b2','#be185d','#16a34a','#ea580c','#4f46e5',
+  '#0d9488','#b45309','#6d28d9','#0284c7','#9333ea'
+];
+
+let parties = [];
+let partySeq = 0;
+let candSeq = 0;
+let baselineSeats = null; // armazena cálculo anterior para comparação de vagas
+
+// ════════════════════════════════════════════════════════════
+//  PARTY MANAGEMENT
+// ════════════════════════════════════════════════════════════
+function addParty(name='', votes='') {
+  const id = ++partySeq;
+  parties.push({id, name, votes, votosLeg:0, candidates:[], excluded:false, autoSum:false, color:COLORS[parties.length % COLORS.length]});
+  render();
+}
+
+function removeParty(id) {
+  parties = parties.filter(p => p.id !== id);
+  render();
+}
+
+function toggleExclude(id) {
+  const p = getP(id);
+  if(p) { p.excluded = !p.excluded; render(); }
+}
+
+function toggleAutoSum(id) {
+  const p = getP(id);
+  if(p) { p.autoSum = !p.autoSum; if(p.autoSum) p.votes = ''; render(); }
+}
+
+function addCandidate(pid) {
+  const p = getP(pid);
+  if(p) { p.candidates.push({id:++candSeq, name:'', votes:''}); render(); }
+}
+
+function removeCandidate(pid, cid) {
+  const p = getP(pid);
+  if(p) {
+    p.candidates = p.candidates.filter(c => c.id !== cid);
+    // Recalcula imediatamente o total do partido para autoSum
+    if(p.autoSum) {
+      const nomTotal = p.candidates.reduce((s,c) => s + (parseFloat(c.votes)||0), 0);
+      p.votes = String(nomTotal + (p.votosLeg||0));
+    }
+    render();
+  }
+}
+
+function getP(id) { return parties.find(p => p.id === id); }
+
+// ── Sync values from DOM before any re-render ──
+function syncFromDOM() {
+  for(const p of parties) {
+    const nameEl = document.getElementById(`pname_${p.id}`);
+    const votesEl = document.getElementById(`pvotes_${p.id}`);
+    if(nameEl) p.name = nameEl.value;
+    if(votesEl && !p.autoSum) p.votes = votesEl.value;
+    for(const c of p.candidates) {
+      const cnEl = document.getElementById(`cname_${p.id}_${c.id}`);
+      const cvEl = document.getElementById(`cvotes_${p.id}_${c.id}`);
+      if(cnEl) c.name = cnEl.value;
+      if(cvEl) c.votes = cvEl.value;
+    }
+    if(p.autoSum) {
+      const nomTotal = p.candidates.reduce((s,c)=>s+(parseFloat(c.votes)||0), 0);
+      const total = nomTotal + (p.votosLeg||0);
+      p.votes = total > 0 ? String(total) : '';
+    }
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  RENDER PARTY LIST
+// ════════════════════════════════════════════════════════════
+function render() {
+  const container = document.getElementById('partiesContainer');
+  if(parties.length === 0) {
+    container.innerHTML = '<div style="text-align:center;padding:20px 0;color:#94a3b8;font-size:.83rem">Nenhum partido adicionado.<br>Clique em <strong>＋ Partido</strong> para começar.</div>';
+    return;
+  }
+
+  container.innerHTML = parties.map(p => {
+    const nomVotes = p.autoSum ? p.candidates.reduce((s,c)=>s+(parseFloat(c.votes)||0),0) : null;
+    const autoVotes = p.autoSum ? (nomVotes + (p.votosLeg||0)) : null;
+    const displayVotes = p.autoSum ? (autoVotes > 0 ? autoVotes : '') : p.votes;
+
+    return `
+    <div class="party-card ${p.excluded?'excluded':''}" id="pc_${p.id}">
+      <div class="party-header">
+        <div class="color-dot" style="background:${p.color}"></div>
+        <input class="party-name-input" id="pname_${p.id}" type="text" placeholder="Nome do partido / federação" value="${esc(p.name)}">
+        <label class="exclude-wrap" title="Excluir deste cenário">
+          <input type="checkbox" ${p.excluded?'checked':''} onchange="syncFromDOM();toggleExclude(${p.id})">
+          <span>Excluir</span>
+        </label>
+        <button class="btn-remove" onclick="syncFromDOM();removeParty(${p.id})" title="Remover">✕</button>
+      </div>
+      <div class="party-body">
+        <div class="votes-row">
+          <label class="fl" style="white-space:nowrap">Votos do partido:</label>
+          <input type="number" id="pvotes_${p.id}" min="0" placeholder="0"
+                 value="${displayVotes}"
+                 ${p.autoSum?'readonly style="background:#f1f5f9;width:140px"':'style="width:140px"'}>
+          <label class="auto-sum-wrap" title="Somar automaticamente os votos dos candidatos">
+            <input type="checkbox" ${p.autoSum?'checked':''} onchange="syncFromDOM();toggleAutoSum(${p.id})">
+            <span>Auto</span>
+          </label>
+        </div>
+        ${(p.votosLeg>0) ? `<div style="font-size:.67rem;color:#0369a1;margin-bottom:6px;margin-top:-4px">ℹ ${p.votosLeg.toLocaleString('pt-BR')} votos de legenda incluídos (fixos)</div>` : ''}
+
+        <div class="cands-label">Candidatos <span style="text-transform:none;font-weight:400;font-size:.65rem">(opcional)</span></div>
+        ${p.candidates.map(c => `
+          <div class="cand-row">
+            <input type="text" id="cname_${p.id}_${c.id}" placeholder="Nome do candidato" value="${esc(c.name)}">
+            <input type="number" id="cvotes_${p.id}_${c.id}" min="0" placeholder="Votos" value="${esc(c.votes)}" style="width:90px">
+            <button class="btn-ghost" onclick="syncFromDOM();removeCandidate(${p.id},${c.id})">✕</button>
+          </div>
+        `).join('')}
+        <button class="btn btn-outline btn-xs" onclick="syncFromDOM();addCandidate(${p.id})" style="margin-top:2px">+ Candidato</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function esc(s){ return (s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+// ════════════════════════════════════════════════════════════
+//  IMPORT
+// ════════════════════════════════════════════════════════════
+function importFromText() {
+  document.getElementById('importModal').style.display = 'flex';
+}
+function closeImport(e) {
+  if(!e || e.target === document.getElementById('importModal'))
+    document.getElementById('importModal').style.display = 'none';
+}
+function doImport() {
+  syncFromDOM();
+  const text = document.getElementById('importText').value;
+  const lines = text.split('\n').map(l=>l.trim()).filter(Boolean);
+  for(const line of lines) {
+    const parts = line.split(/[;\t]/);
+    if(parts.length >= 2) {
+      addPartyRaw(parts[0].trim(), parts[1].replace(/\D/g,''));
+    }
+  }
+  document.getElementById('importText').value = '';
+  document.getElementById('importModal').style.display = 'none';
+}
+function addPartyRaw(name, votes) {
+  const id = ++partySeq;
+  parties.push({id, name, votes, votosLeg:0, candidates:[], excluded:false, autoSum:false, color:COLORS[parties.length % COLORS.length]});
+  render();
+}
+
+// ════════════════════════════════════════════════════════════
+//  CALCULATION ENGINE
+// ════════════════════════════════════════════════════════════
+function calculate() {
+  syncFromDOM();
+
+  const municipio = document.getElementById('municipio').value.trim() || 'Município';
+  const estado    = (document.getElementById('estado').value.trim() || '').toUpperCase();
+  const cargo     = document.getElementById('cargo').value.trim() || 'Vereador';
+  const cadeiras  = parseInt(document.getElementById('cadeiras').value) || 0;
+
+  if(cadeiras < 1) { alert('Informe o número de cadeiras em disputa.'); return; }
+
+  const excludedList = parties.filter(p => p.excluded);
+  const active = parties
+    .filter(p => !p.excluded)
+    .map(p => ({
+      ...p,
+      votesN: parseFloat(p.votes) || 0,
+      candidates: p.candidates.map(c => ({...c, votesN: parseFloat(c.votes)||0}))
+    }))
+    .filter(p => p.votesN > 0);
+
+  if(active.length === 0) { alert('Adicione ao menos um partido com votos para calcular.'); return; }
+
+  // ── PASSO 1: Votos válidos totais ──
+  const totalVotos = active.reduce((s,p) => s + p.votesN, 0);
+
+  // ── PASSO 2: Quociente Eleitoral ──
+  // Código Eleitoral Art. 106: desprezar fração ≤ 0.5, arredondar se > 0.5
+  const qeRaw = totalVotos / cadeiras;
+  const qe = Math.round(qeRaw * 100) / 100; // mantém 2 casas para QP
+
+  // ── PASSO 3: Quociente Partidário (despreza fração) ──
+  for(const p of active) {
+    p.qp = Math.floor(p.votesN / qe);
+  }
+
+  // ── PASSO 4: Vagas diretas e sobras ──
+  const vagasDiretas = active.reduce((s,p) => s + p.qp, 0);
+  const sobras = cadeiras - vagasDiretas;
+
+  // ── PASSO 5: Distribuição das sobras (D'Hondt — Maiores Médias) ──
+  const assentos = {}; // partyId → seats after direct
+  active.forEach(p => { assentos[p.id] = p.qp; });
+
+  const rounds = [];
+  for(let r = 0; r < sobras; r++) {
+    const medias = active.map(p => ({
+      id: p.id,
+      name: p.name || `Partido ${p.id}`,
+      media: p.votesN / (assentos[p.id] + 1),
+      seats: assentos[p.id]
+    }));
+
+    // Ordena por média desc, desempate por votos totais desc
+    medias.sort((a,b) => {
+      if(Math.abs(b.media - a.media) > 0.0001) return b.media - a.media;
+      return (active.find(p=>p.id===b.id).votesN) - (active.find(p=>p.id===a.id).votesN);
+    });
+
+    const winner = medias[0];
+    assentos[winner.id]++;
+
+    rounds.push({
+      seat: vagasDiretas + r + 1,
+      winnerId: winner.id,
+      winnerMedia: winner.media,
+      snapshot: medias.map(m => ({...m}))
+    });
+  }
+
+  // ── PASSO 6: Total de vagas, candidatos eleitos e próximo suplente ──
+  const minVotos = qe * 0.10;
+
+  function atribuirCandidatos(p) {
+    if(p.candidates.length === 0) { p.eleitos=[]; p.proximoSuplente=null; p.ultimoEleito=null; p.naoEleitos=[]; return; }
+    const elegiveis = p.candidates.filter(c => c.votesN >= minVotos).sort((a,b) => b.votesN - a.votesN);
+    p.eleitos = elegiveis.slice(0, p.totalVagas);
+    p.proximoSuplente = elegiveis[p.totalVagas] || null;
+    p.ultimoEleito = elegiveis[p.totalVagas - 1] || null;
+    p.naoEleitos = p.candidates.filter(c => !p.eleitos.find(e => e.id===c.id)).sort((a,b) => b.votesN - a.votesN);
+  }
+
+  active.forEach(p => {
+    p.totalVagas = assentos[p.id];
+    p.sobraGanha = p.totalVagas - p.qp;
+    atribuirCandidatos(p);
+  });
+
+  // ── PASSO 7: Sobra das sobras ──
+  // Vagas que o partido recebeu mas não tem candidatos elegíveis para preencher
+  // voltam ao pool e são redistribuídas com filtro de 80% do QE.
+  const threshold80 = qe * 0.80;
+  const sobrasDasSobrasRounds = [];
+
+  // Calcula vagas devolvidas e DESCONTA do assentos do partido que devolve
+  let vagasDevolvidas = 0;
+  active.forEach(p => {
+    const faltando = (p.candidates.length > 0)
+      ? Math.max(0, p.totalVagas - p.eleitos.length)
+      : 0;
+    p.vagasDevolvidas = faltando;
+    if(faltando > 0) {
+      assentos[p.id] -= faltando; // retira as vagas que não pode preencher
+      p.totalVagas = assentos[p.id];
+      p.sobraGanha = p.totalVagas - p.qp;
+    }
+    vagasDevolvidas += faltando;
+  });
+
+  if(vagasDevolvidas > 0) {
+    // Critérios para participar da sobra das sobras:
+    // 1) Votos >= 80% do QE
+    // 2) Tem suplentes elegíveis disponíveis (candidatos acima do mínimo não eleitos ainda)
+    const temSuplente = p => {
+      const totalElegiveis = p.candidates.filter(c => c.votesN >= minVotos).length;
+      return totalElegiveis > p.eleitos.length;
+    };
+
+    let aptos80 = active.filter(p => p.votesN >= threshold80 && temSuplente(p));
+    const usouFiltro80 = aptos80.length > 0;
+    // Se nenhum partido atingiu 80% com suplentes, todos com suplentes participam
+    if(!usouFiltro80) aptos80 = active.filter(p => temSuplente(p));
+
+    for(let r = 0; r < vagasDevolvidas; r++) {
+      // Recalcula suplentes disponíveis a cada rodada (partido pode esgotar seus suplentes)
+      const aptosNaRodada = aptos80.filter(p => temSuplente(p));
+      if(aptosNaRodada.length === 0) break; // ninguém mais pode assumir vagas
+
+      const medias = aptosNaRodada.map(p => ({
+        id: p.id,
+        name: p.name,
+        media: p.votesN / (assentos[p.id] + 1)
+      }));
+      medias.sort((a,b) => {
+        if(Math.abs(b.media - a.media) > 0.0001) return b.media - a.media;
+        return (active.find(x=>x.id===b.id).votesN) - (active.find(x=>x.id===a.id).votesN);
+      });
+
+      const winner = medias[0];
+      assentos[winner.id]++;
+
+      // Atribui o novo candidato para o vencedor imediatamente (para atualizar eleitos)
+      const winnerParty = active.find(p => p.id === winner.id);
+      winnerParty.totalVagas = assentos[winner.id];
+      winnerParty.sobraGanha = winnerParty.totalVagas - winnerParty.qp;
+      atribuirCandidatos(winnerParty);
+
+      sobrasDasSobrasRounds.push({
+        seat: cadeiras - vagasDevolvidas + r + 1,
+        winnerId: winner.id,
+        winnerMedia: winner.media,
+        usouFiltro80,
+        threshold80,
+        snapshot: medias.map(m => ({...m}))
+      });
+    }
+
+    // Atualiza todos os partidos ao final
+    active.forEach(p => {
+      p.totalVagas = assentos[p.id];
+      p.sobraGanha = p.totalVagas - p.qp;
+      atribuirCandidatos(p);
+    });
+  }
+
+  // ── Comparação com cálculo anterior (baseline) ──
+  const currentSeatsMap = Object.fromEntries(active.map(p => [p.id, p.totalVagas]));
+  const seatsComparacao = baselineSeats
+    ? active.map(p => ({ id: p.id, delta: p.totalVagas - (baselineSeats[p.id] ?? p.totalVagas) }))
+    : null;
+  baselineSeats = {...currentSeatsMap};
+
+  renderResults({municipio, estado, cargo, cadeiras, totalVotos, qe, minVotos, threshold80,
+    vagasDiretas, sobras, active, rounds, sobrasDasSobrasRounds, excludedList, seatsComparacao});
+}
+
+// ════════════════════════════════════════════════════════════
+//  RENDER RESULTS
+// ════════════════════════════════════════════════════════════
+function renderResults(r) {
+  document.getElementById('emptyState').style.display = 'none';
+  const rc = document.getElementById('resultsContainer');
+  rc.style.display = 'block';
+
+  const fmt  = n => (+n).toLocaleString('pt-BR', {maximumFractionDigits:2});
+  const fmtI = n => (+n).toLocaleString('pt-BR');
+  const fmtM = n => (+n).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+  // ── Title ──
+  let html = `
+  <div class="res-title">
+    <h2>${r.municipio}${r.estado ? ' &mdash; ' + r.estado : ''}</h2>
+    <div class="meta">${r.cargo} &middot; ${r.cadeiras} vagas em disputa</div>
+  </div>`;
+
+  // ── Excluded banner ──
+  if(r.excludedList.length > 0) {
+    html += `<div class="excluded-banner">
+      <strong>⚠ Cenário com partidos excluídos</strong>
+      ${r.excludedList.map(p=>`<span style="background:#fee2e2;border-radius:4px;padding:1px 6px;font-size:.72rem;margin-right:4px">${p.name||'Sem nome'}</span>`).join('')}
+      foram excluídos deste cálculo.
+    </div>`;
+  }
+
+  // ── Stats ──
+  html += `
+  <div class="stats">
+    <div class="stat"><div class="stat-val">${fmtI(r.totalVotos)}</div><div class="stat-label">Votos Válidos</div><div class="stat-sub">${r.active.length} partido(s)</div></div>
+    <div class="stat"><div class="stat-val">${fmtM(r.qe)}</div><div class="stat-label">Quociente Eleitoral</div><div class="stat-sub">Votos ÷ Cadeiras</div></div>
+    <div class="stat"><div class="stat-val">${fmtM(r.minVotos)}</div><div class="stat-label">Mínimo por Candidato</div><div class="stat-sub">10% do QE (Art. 108)</div></div>
+    <div class="stat" style="border:1.5px solid #f59e0b"><div class="stat-val" style="color:#b45309">${fmtM(r.threshold80)}</div><div class="stat-label">80% do QE</div><div class="stat-sub">Limiar sobra das sobras</div></div>
+    <div class="stat"><div class="stat-val">${r.vagasDiretas}</div><div class="stat-label">Vagas Diretas</div><div class="stat-sub">Pelo Quociente Partidário</div></div>
+    <div class="stat"><div class="stat-val" style="color:#059669">${r.sobras}</div><div class="stat-label">Sobras</div><div class="stat-sub">Distribuídas por D'Hondt</div></div>
+    <div class="stat"><div class="stat-val" style="color:#0f172a">${r.cadeiras}</div><div class="stat-label">Total de Vagas</div><div class="stat-sub">Preenchidas</div></div>
+  </div>`;
+
+  // ── Party summary table ──
+  const temComparacao = r.seatsComparacao && r.seatsComparacao.some(s => s.delta !== 0);
+  html += `
+  <div class="card">
+    <div class="card-title">Resultado por Partido${temComparacao ? ' <span style="font-size:.68rem;font-weight:400;color:#d97706;margin-left:8px">⚡ Mudanças em relação ao cálculo anterior</span>' : ''}</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th>Partido / Federação</th>
+        <th>Votos</th><th>%</th>
+        <th>QP</th>
+        <th>Vagas Diretas</th>
+        <th>Sobras</th>
+        <th>Total</th>
+        ${temComparacao ? '<th style="white-space:nowrap">Δ</th><th>Assumiu / Perdeu</th>' : ''}
+        <th style="white-space:nowrap">Próx. Suplente</th>
+      </tr></thead>
+      <tbody>
+        ${r.active.map(p => {
+          const pct = (p.votesN / r.totalVotos * 100).toFixed(1);
+          const comp = r.seatsComparacao?.find(s => s.id === p.id);
+          const delta = comp?.delta ?? 0;
+
+          let deltaHtml = '';
+          let assumiuHtml = '';
+          if(temComparacao) {
+            deltaHtml = `<td style="font-weight:700;color:${delta>0?'#059669':delta<0?'#dc2626':'#94a3b8'};font-size:.9rem;text-align:center">${delta>0?'▲ +'+delta:delta<0?'▼ '+delta:'—'}</td>`;
+            if(delta > 0 && p.ultimoEleito) {
+              assumiuHtml = `<td style="background:#dcfce7;white-space:nowrap">
+                <div style="font-size:.7rem;font-weight:700;color:#065f46">✅ ${p.ultimoEleito.name||'—'}</div>
+                <div style="font-size:.63rem;color:#059669">${fmtI(p.ultimoEleito.votesN)} votos</div>
+              </td>`;
+            } else if(delta < 0) {
+              assumiuHtml = `<td style="background:#fef2f2;white-space:nowrap"><span style="font-size:.7rem;color:#dc2626">perdeu ${Math.abs(delta)} vaga(s)</span></td>`;
+            } else {
+              assumiuHtml = `<td style="color:#94a3b8;font-size:.75rem;text-align:center">—</td>`;
+            }
+          }
+
+          const proxSup = p.proximoSuplente;
+          const proxHtml = proxSup
+            ? `<div style="font-size:.72rem;font-weight:600;color:#0f172a">${proxSup.name||'—'}</div><div style="font-size:.67rem;color:#64748b">${fmtI(proxSup.votesN)} votos</div>`
+            : `<span style="font-size:.7rem;color:#94a3b8">${p.candidates.length>0?'sem suplente':'—'}</span>`;
+
+          return `<tr ${delta>0?'style="background:#f0fdf4"':delta<0?'style="background:#fef2f2"':''}>
+            <td><div class="td-party"><span style="width:10px;height:10px;border-radius:50%;background:${p.color};display:inline-block;flex-shrink:0"></span>${p.name||'Sem nome'}</div></td>
+            <td>${fmtI(p.votesN)}</td>
+            <td>${pct}%</td>
+            <td style="color:#64748b">${fmt(p.votesN/r.qe)}</td>
+            <td><span class="badge b-blue">${p.qp}</span></td>
+            <td><span class="badge ${p.sobraGanha>0?'b-green':'b-gray'}">${p.sobraGanha>0?'+'+p.sobraGanha:p.sobraGanha}</span></td>
+            <td style="font-size:1.1rem;font-weight:800;color:#1d4ed8">${p.totalVagas}</td>
+            ${deltaHtml}${assumiuHtml}
+            <td>${proxHtml}</td>
+          </tr>`;
+        }).join('')}
+        ${r.excludedList.map(p=>`
+          <tr style="opacity:.4;background:#fef2f2">
+            <td><div class="td-party"><span style="color:#ef4444">✕</span> ${p.name||'Sem nome'} <em style="font-weight:400;font-size:.72rem">(excluído)</em></div></td>
+            <td>${fmtI(parseFloat(p.votes)||0)}</td>
+            <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+            ${temComparacao?'<td>—</td><td>—</td>':''}
+            <td>—</td>
+          </tr>`).join('')}
+      </tbody>
+    </table></div>
+  </div>`;
+
+  // ── D'Hondt table ──
+  if(r.rounds.length > 0) {
+    html += `
+    <div class="card">
+      <div class="card-title">Distribuição das Sobras — D'Hondt (Maiores Médias)</div>
+      <div class="tbl-wrap"><table class="dhondt-tbl">
+        <thead><tr>
+          <th style="text-align:left">Partido</th>
+          <th>Votos</th>
+          <th>QP</th>
+          ${r.rounds.map(rd=>`<th>${rd.seat}ª Vaga</th>`).join('')}
+          <th>Total</th>
+        </tr></thead>
+        <tbody>
+          ${r.active.map(p => {
+            return `<tr>
+              <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:5px"></span>${p.name||'Sem nome'}</td>
+              <td>${fmtI(p.votesN)}</td>
+              <td>${p.qp}</td>
+              ${r.rounds.map(rd => {
+                const snap = rd.snapshot.find(s => s.id === p.id);
+                const isWinner = rd.winnerId === p.id;
+                return `<td class="${isWinner?'winner-cell':''}" title="${isWinner?'★ Vencedor desta rodada':''}">${snap ? fmtM(snap.media) : '—'}</td>`;
+              }).join('')}
+              <td class="total-cell">${p.totalVagas}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>
+      <div class="legend">★ = vaga conquistada nesta rodada &nbsp;·&nbsp; Média = Votos ÷ (assentos acumulados + 1) &nbsp;·&nbsp; Desempate: maior votação total do partido</div>
+    </div>`;
+  } else {
+    html += `<div class="card" style="text-align:center;color:#64748b;font-size:.85rem;padding:24px">
+      <div style="font-size:1.5rem;margin-bottom:8px">✅</div>
+      Todas as ${r.cadeiras} vagas foram distribuídas diretamente pelo Quociente Partidário — sem sobras.
+    </div>`;
+  }
+
+  // ── Sobra das sobras ──
+  if(r.sobrasDasSobrasRounds && r.sobrasDasSobrasRounds.length > 0) {
+    const s0 = r.sobrasDasSobrasRounds[0];
+    const descFiltro = s0.usouFiltro80
+      ? `Apenas partidos com votos ≥ 80% do QE (≥ ${fmtM(r.threshold80)}) participam.`
+      : `Nenhum partido atingiu 80% do QE — todos participam (Res. TSE 23.734/2024).`;
+
+    // Participantes da sobra das sobras
+    const participantes = r.sobrasDasSobrasRounds[0].snapshot.map(s => s.id);
+
+    html += `
+    <div class="card" style="border:2px solid #f59e0b">
+      <div class="card-title" style="color:#b45309">⚖ Sobra das Sobras (2ª Distribuição)</div>
+      <div style="font-size:.75rem;color:#92400e;background:#fffbeb;border-radius:6px;padding:8px 10px;margin-bottom:12px">
+        ${r.sobrasDasSobrasRounds.length} vaga(s) devolvida(s) por partidos sem candidatos elegíveis suficientes.<br>
+        ${descFiltro}
+      </div>
+      <div class="tbl-wrap"><table class="dhondt-tbl">
+        <thead><tr>
+          <th style="text-align:left">Partido</th>
+          <th>Votos</th>
+          <th>80% QE?</th>
+          ${r.sobrasDasSobrasRounds.map(rd=>`<th>${rd.seat}ª Vaga</th>`).join('')}
+          <th>Total</th>
+        </tr></thead>
+        <tbody>
+          ${r.active.filter(p => r.sobrasDasSobrasRounds[0].snapshot.find(s=>s.id===p.id)).map(p => {
+            const atinge80 = p.votesN >= r.threshold80;
+            const participa = !s0.usouFiltro80 || atinge80;
+            return `<tr style="${!participa?'opacity:.4':''}">
+              <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:5px"></span>${p.name||'Sem nome'}</td>
+              <td>${fmtI(p.votesN)}</td>
+              <td style="text-align:center;font-size:.75rem">${atinge80?'<span style="color:#059669;font-weight:700">✓ Sim</span>':'<span style="color:#ef4444">✗ Não</span>'}</td>
+              ${r.sobrasDasSobrasRounds.map(rd => {
+                if(!participa) return `<td style="color:#94a3b8">—</td>`;
+                const snap = rd.snapshot.find(s => s.id === p.id);
+                const isWinner = rd.winnerId === p.id;
+                return `<td class="${isWinner?'winner-cell':''}">${snap ? fmtM(snap.media) : '—'}</td>`;
+              }).join('')}
+              <td class="total-cell">${p.totalVagas}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>
+      <div class="legend">★ = vaga conquistada &nbsp;·&nbsp; Médias calculadas com assentos acumulados de todas as rodadas anteriores</div>
+    </div>`;
+  }
+
+  // ── Elected candidates ──
+  const hasCands = r.active.some(p => p.candidates && p.candidates.length > 0);
+  if(hasCands) {
+    html += `
+    <div class="card">
+      <div class="card-title">Candidatos Eleitos <span style="font-size:.65rem;font-weight:400;color:#94a3b8">(mínimo ${fmtM(r.minVotos)} votos = 10% do QE)</span></div>
+      <div class="elected-grid">
+        ${r.active.filter(p=>p.candidates&&p.candidates.length>0).map(p => `
+          <div class="e-card" style="border-left-color:${p.color}">
+            <div class="e-card-name">${p.name||'Sem nome'}</div>
+            <div class="e-card-seats">${p.totalVagas} vaga(s)</div>
+            ${p.totalVagas === 0
+              ? `<div style="font-size:.75rem;color:#94a3b8;font-style:italic">Sem vagas</div>`
+              : p.eleitos.length === 0
+                ? `<div style="font-size:.75rem;color:#dc2626">Nenhum candidato atingiu o mínimo de votos (${fmtM(r.minVotos)})</div>`
+                : p.eleitos.map((c,i) => `
+                    <div class="e-cand">
+                      <span>${i+1}. ${c.name||'Candidato'}</span>
+                      <span class="e-cand-votes">${fmtI(c.votesN)}</span>
+                    </div>`).join('')
+            }
+            ${p.eleitos && p.eleitos.length < p.totalVagas && p.totalVagas > 0
+              ? `<div style="font-size:.68rem;color:#d97706;margin-top:6px">⚠ ${p.totalVagas - p.eleitos.length} vaga(s) sem candidato elegível</div>` : ''}
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+    // Non-elected
+    const naoEleitos = r.active.flatMap(p =>
+      (p.naoEleitos||[]).map(c => ({...c, party:p}))
+    );
+    if(naoEleitos.length > 0) {
+      html += `
+      <div class="card">
+        <div class="card-title">Candidatos Não Eleitos</div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Candidato</th><th>Partido</th><th>Votos</th><th>Situação</th></tr></thead>
+          <tbody>
+            ${naoEleitos.map(c => {
+              const below = c.votesN < r.minVotos;
+              return `<tr>
+                <td>${c.name||'Candidato'}</td>
+                <td><div class="td-party"><span style="width:8px;height:8px;border-radius:50%;background:${c.party.color};display:inline-block"></span>${c.party.name||'Sem nome'}</div></td>
+                <td>${fmtI(c.votesN)}</td>
+                <td style="font-size:.72rem;color:${below?'#dc2626':'#d97706'}">
+                  ${below ? `✕ Abaixo do mínimo (${fmtM(r.minVotos)})` : 'Não contemplado (posição na lista)'}
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table></div>
+      </div>`;
+    }
+  }
+
+  // ── Methodology note ──
+  html += `
+  <div style="font-size:.68rem;color:#94a3b8;text-align:center;padding:8px 0 4px;border-top:1px solid #f1f5f9;margin-top:4px">
+    Cálculo conforme <strong>Lei nº 4.737/1965 (Código Eleitoral)</strong> Art. 106–109 e Resolução TSE nº 23.677/2021.
+    QE = Votos Válidos ÷ Vagas &nbsp;|&nbsp; QP = ⌊Votos do Partido ÷ QE⌋ &nbsp;|&nbsp; Sobras = Maior Média (D'Hondt)
+  </div>`;
+
+  rc.innerHTML = html;
+  rc.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ════════════════════════════════════════════════════════════
+//  TSE INTEGRATION
+// ════════════════════════════════════════════════════════════
+
+// Load municipality list when UF changes
+document.getElementById('tse_uf').addEventListener('change', async function() {
+  const uf = this.value;
+  const dl = document.getElementById('tse_mun_list');
+  dl.innerHTML = '';
+  if (!uf) return;
+  try {
+    const res = await fetch(`dados_tse/MUNICIPIOS.json`);
+    if (!res.ok) { showTSESetup(); return; }
+    const data = await res.json();
+    const muns = data[uf] || [];
+    dl.innerHTML = muns.map(m => `<option value="${m}">`).join('');
+  } catch(e) { showTSESetup(); }
+});
+
+function showTSEStatus(msg, ok=true) {
+  const el = document.getElementById('tseStatus');
+  el.style.display = 'block';
+  el.style.color = ok ? '#059669' : '#dc2626';
+  el.innerHTML = msg;
+}
+
+function showTSESetup() {
+  document.getElementById('tseSetupMsg').style.display = 'block';
+}
+
+async function carregarDoTSE() {
+  const uf  = document.getElementById('tse_uf').value;
+  const mun = document.getElementById('tse_mun').value.trim().toUpperCase();
+  const comCands = document.getElementById('tse_incluir_cands').checked;
+
+  if (!uf || !mun) { alert('Selecione UF e informe o município.'); return; }
+
+  document.getElementById('tseStatus').style.display = 'none';
+  document.getElementById('tseSetupMsg').style.display = 'none';
+  showTSEStatus('⏳ Carregando...');
+
+  try {
+    // ── Partidos ──
+    const pRes = await fetch(`dados_tse/PARTIDOS_${uf}.json`);
+    if (!pRes.ok) { showTSESetup(); showTSEStatus('Dados não encontrados.', false); return; }
+    const pData = await pRes.json();
+
+    // Fuzzy match: normaliza acentos com regex explícita (mais compatível que \p{Diacritic})
+    const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+    const munNorm = norm(mun);
+    const keys = Object.keys(pData);
+    const match = keys.find(k => norm(k) === munNorm)
+      || keys.find(k => norm(k).includes(munNorm) || munNorm.includes(norm(k)));
+
+    if (!match) {
+      // Mostrar sugestões próximas
+      const sugestoes = keys.filter(k => norm(k).startsWith(munNorm.substring(0,4))).slice(0,5);
+      showTSEStatus(`❌ "${mun}" não encontrado nos dados do TSE para ${uf}.`
+        + (sugestoes.length ? ` Sugestões: ${sugestoes.join(', ')}` : ' Verifique o nome.'), false);
+      return;
+    }
+
+    const partidos = pData[match];
+
+    // ── Candidatos (opcional) ──
+    let candData = {};
+    if (comCands) {
+      try {
+        const cRes = await fetch(`dados_tse/CANDIDATOS_${uf}.json`);
+        if (cRes.ok) {
+          const allCand = await cRes.json();
+          candData = allCand[match] || {};
+        }
+      } catch(e) {}
+    }
+
+    // ── Vagas ──
+    let vagas = null;
+    try {
+      const vRes = await fetch(`dados_tse/VAGAS.json`);
+      if (vRes.ok) {
+        const vData = await vRes.json();
+        vagas = (vData[uf] || {})[match] || null;
+      }
+    } catch(e) {}
+
+    // ── Preencher formulário ──
+    syncFromDOM();
+    document.getElementById('municipio').value = match;
+    document.getElementById('estado').value = uf;
+    if (vagas) document.getElementById('cadeiras').value = vagas;
+
+    parties = [];
+    partySeq = 0;
+    candSeq = 0;
+    baselineSeats = null; // reseta comparação ao trocar município
+
+    for (const p of partidos) {
+      const id = ++partySeq;
+      const cands = (candData[p.sigla] || []).map(c => ({
+        id: ++candSeq, name: c.nome, votes: String(c.votos)
+      }));
+      // votosLeg = votos de legenda do partido (não atribuídos a candidatos).
+      // Ficam fixos — só candidatos individuais podem ser removidos.
+      const votosLeg = p.votos_leg || 0;
+      const nomCands = cands.reduce((s,c)=>s+(parseFloat(c.votes)||0), 0);
+      const temCands = cands.length > 0;
+      parties.push({
+        id, name: p.nome || p.sigla,
+        // Total = candidatos + legenda; se sem candidatos usa total direto do TSE
+        votes: temCands ? String(nomCands + votosLeg) : String(p.votos),
+        votosLeg,
+        candidates: cands, excluded: false, autoSum: temCands,
+        color: COLORS[(parties.length) % COLORS.length]
+      });
+    }
+
+    render();
+
+    const totalV = partidos.reduce((s,p)=>s+p.votos,0);
+    const nCands = Object.values(candData).reduce((s,c)=>s+c.length,0);
+    showTSEStatus(
+      `✅ <strong>${match}</strong> carregado: ${partidos.length} partido(s), ${totalV.toLocaleString('pt-BR')} votos`
+      + (vagas ? `, <strong>${vagas} cadeiras</strong>` : '')
+      + (comCands && nCands ? `, ${nCands} candidatos` : '')
+      + '.'
+      + (comCands && !nCands ? ' <em>(candidatos não disponíveis)</em>' : '')
+    );
+
+    // Scroll to top of left panel
+    document.getElementById('leftPanel').scrollTop = 0;
+
+  } catch(e) {
+    showTSEStatus('❌ Erro: ' + e.message, false);
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  INIT — inicia limpo
+// ════════════════════════════════════════════════════════════
+(function init() {
+  render();
+})();
+</script>
+</body>
+</html>

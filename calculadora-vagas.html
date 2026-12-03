@@ -66,6 +66,12 @@ input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,2
 .gender-btn.g-n{color:#94a3b8}
 .cand-name-f{border-left:3px solid #f472b6 !important}
 .cand-name-m{border-left:3px solid #60a5fa !important}
+.cand-excluded{text-decoration:line-through;color:#94a3b8 !important;background:#f8fafc !important}
+.cand-row-excl{opacity:.5}
+.btn-excl-cand{background:none;border:1.5px solid #e2e8f0;border-radius:5px;color:#94a3b8;cursor:pointer;font-size:.78rem;line-height:1;padding:3px 6px;flex-shrink:0;transition:all .15s}
+.btn-excl-cand:hover{border-color:#fca5a5;color:#ef4444;background:#fef2f2}
+.btn-excl-on{border-color:#86efac;color:#16a34a;background:#f0fdf4}
+.btn-excl-on:hover{border-color:#4ade80;background:#dcfce7}
 
 /* ── Buttons ── */
 .btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:none;border-radius:7px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .15s}
@@ -649,16 +655,28 @@ function toggleAutoSum(id) {
 
 function addCandidate(pid) {
   const p = getP(pid);
-  if(p) { p.candidates.push({id:++candSeq, name:'', votes:''}); render(); }
+  if(p) { p.candidates.push({id:++candSeq, name:'', votes:'', gender:'', excluded:false}); render(); }
+}
+
+function toggleCandExclude(pid, cid) {
+  const p = getP(pid);
+  if(!p) return;
+  const c = p.candidates.find(x => x.id === cid);
+  if(!c) return;
+  c.excluded = !c.excluded;
+  if(p.autoSum) {
+    const nomTotal = p.candidates.filter(x=>!x.excluded).reduce((s,x)=>s+(parseFloat(x.votes)||0),0);
+    p.votes = String(nomTotal + (p.votosLeg||0));
+  }
+  render();
 }
 
 function removeCandidate(pid, cid) {
   const p = getP(pid);
   if(p) {
     p.candidates = p.candidates.filter(c => c.id !== cid);
-    // Recalcula imediatamente o total do partido para autoSum
     if(p.autoSum) {
-      const nomTotal = p.candidates.reduce((s,c) => s + (parseFloat(c.votes)||0), 0);
+      const nomTotal = p.candidates.filter(x=>!x.excluded).reduce((s,c) => s + (parseFloat(c.votes)||0), 0);
       p.votes = String(nomTotal + (p.votosLeg||0));
     }
     render();
@@ -681,7 +699,7 @@ function syncFromDOM() {
       if(cvEl) c.votes = cvEl.value;
     }
     if(p.autoSum) {
-      const nomTotal = p.candidates.reduce((s,c)=>s+(parseFloat(c.votes)||0), 0);
+      const nomTotal = p.candidates.filter(c=>!c.excluded).reduce((s,c)=>s+(parseFloat(c.votes)||0), 0);
       const total = nomTotal + (p.votosLeg||0);
       p.votes = total > 0 ? String(total) : '';
     }
@@ -730,31 +748,16 @@ function render() {
         </div>
         ${(p.votosLeg>0) ? `<div style="font-size:.67rem;color:#0369a1;margin-bottom:6px;margin-top:-4px">ℹ ${p.votosLeg.toLocaleString('pt-BR')} votos de legenda incluídos (fixos)</div>` : ''}
 
-        <div class="cands-label">Candidatos <span style="text-transform:none;font-weight:400;font-size:.65rem">(opcional)</span></div>
-        ${p.candidates.map(c => {
-          const g = c.gender || '';
-          const gClass = g==='F'?'g-f':g==='M'?'g-m':'g-n';
-          const gIcon  = g==='F'?'♀':g==='M'?'♂':'·';
-          const nameClass = g==='F'?'cand-name-f':g==='M'?'cand-name-m':'';
-          return `
-          <div class="cand-row">
-            <button class="gender-btn ${gClass}" onclick="syncFromDOM();toggleGender(${p.id},${c.id})" title="Gênero: clique para alternar">${gIcon}</button>
-            <input type="text" id="cname_${p.id}_${c.id}" class="${nameClass}" placeholder="Nome do candidato" value="${esc(c.name)}">
-            <input type="number" id="cvotes_${p.id}_${c.id}" min="0" placeholder="Votos" value="${esc(c.votes)}" style="width:90px">
-            <button class="btn-ghost" onclick="syncFromDOM();removeCandidate(${p.id},${c.id})">✕</button>
-          </div>`;
-        }).join('')}
-        <button class="btn btn-outline btn-xs" onclick="syncFromDOM();addCandidate(${p.id})" style="margin-top:2px">+ Candidato</button>
         ${(() => {
-          const fem  = p.candidates.filter(c => c.gender === 'F').length;
-          const masc = p.candidates.filter(c => c.gender === 'M').length;
+          const fem  = p.candidates.filter(c => c.gender === 'F' && !c.excluded).length;
+          const masc = p.candidates.filter(c => c.gender === 'M' && !c.excluded).length;
           const total = fem + masc;
           if (total === 0) return '';
           const pctF = Math.round(fem  / total * 100);
           const pctM = Math.round(masc / total * 100);
-          const semGenero = p.candidates.length - total;
-          return `<div style="margin-top:9px;padding-top:8px;border-top:1px solid #f1f5f9">
-            <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+          const semGenero = p.candidates.filter(c=>!c.excluded).length - total;
+          return `<div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #f1f5f9">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
               <div style="flex:1;height:6px;border-radius:3px;overflow:hidden;background:#dbeafe;display:flex">
                 <div style="width:${pctF}%;background:#f472b6;border-radius:3px 0 0 3px"></div>
                 <div style="width:${pctM}%;background:#60a5fa"></div>
@@ -763,9 +766,25 @@ function render() {
               <span style="font-size:.65rem;color:#1d4ed8;font-weight:700;white-space:nowrap">♂ ${pctM}%</span>
               ${semGenero > 0 ? `<span style="font-size:.62rem;color:#94a3b8">(${semGenero} s/ info)</span>` : ''}
             </div>
-            <div style="font-size:.62rem;color:#94a3b8">${fem} mulher${fem!==1?'es':''} · ${masc} homem${masc!==1?'s':''} de ${p.candidates.length} candidato${p.candidates.length!==1?'s':''}</div>
+            <div style="font-size:.62rem;color:#94a3b8">${fem} mulher${fem!==1?'es':''} · ${masc} homem${masc!==1?'s':''} de ${p.candidates.filter(c=>!c.excluded).length} ativo${p.candidates.filter(c=>!c.excluded).length!==1?'s':''}</div>
           </div>`;
         })()}
+        <div class="cands-label">Candidatos <span style="text-transform:none;font-weight:400;font-size:.65rem">(opcional)</span></div>
+        ${p.candidates.map(c => {
+          const g = c.gender || '';
+          const gClass = g==='F'?'g-f':g==='M'?'g-m':'g-n';
+          const gIcon  = g==='F'?'♀':g==='M'?'♂':'·';
+          const nameClass = (g==='F'?'cand-name-f':g==='M'?'cand-name-m':'') + (c.excluded?' cand-excluded':'');
+          return `
+          <div class="cand-row${c.excluded?' cand-row-excl':''}">
+            <button class="gender-btn ${gClass}" onclick="syncFromDOM();toggleGender(${p.id},${c.id})" title="Gênero: clique para alternar" ${c.excluded?'disabled':''} style="${c.excluded?'opacity:.35':''}'">${gIcon}</button>
+            <input type="text" id="cname_${p.id}_${c.id}" class="${nameClass}" placeholder="Nome do candidato" value="${esc(c.name)}" ${c.excluded?'readonly':''}>
+            <input type="number" id="cvotes_${p.id}_${c.id}" min="0" placeholder="Votos" value="${esc(c.votes)}" style="width:90px${c.excluded?';opacity:.35':''}">
+            <button class="btn-excl-cand ${c.excluded?'btn-excl-on':''}" onclick="syncFromDOM();toggleCandExclude(${p.id},${c.id})" title="${c.excluded?'Reativar candidato':'Excluir do cálculo (mantém na lista)'}">${c.excluded?'↩':'⊘'}</button>
+            <button class="btn-ghost" onclick="syncFromDOM();removeCandidate(${p.id},${c.id})" title="Remover da lista">✕</button>
+          </div>`;
+        }).join('')}
+        <button class="btn btn-outline btn-xs" onclick="syncFromDOM();addCandidate(${p.id})" style="margin-top:2px">+ Candidato</button>
       </div>
     </div>`;
   }).join('');

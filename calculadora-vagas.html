@@ -758,9 +758,10 @@ function render() {
           const totalCands = p.candidates.length;
           const cotaMin = Math.ceil(totalCands * 0.30);
           const cotaExata = (totalCands * 0.30).toLocaleString('pt-BR', {maximumFractionDigits:1});
-          const faltam = cotaMin - fem;
+          const femAtivas = p.candidates.filter(c => c.gender === 'F' && !c.excluded).length;
+          const faltam = cotaMin - femAtivas;
           const excl = p.candidates.filter(c=>c.excluded).length;
-          const cotaOk = fem >= cotaMin;
+          const cotaOk = femAtivas >= cotaMin;
           return `<div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #f1f5f9">
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
               <div style="flex:1;height:6px;border-radius:3px;overflow:hidden;background:#dbeafe;display:flex">

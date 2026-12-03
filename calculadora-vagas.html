@@ -146,7 +146,8 @@ tbody tr:hover{background:#f8fafc}
 
 /* ── Excluded Banner ── */
 .excluded-banner{background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:.78rem;color:#7f1d1d}
-.excluded-banner strong{display:block;margin-bottom:4px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.excluded-banner strong{display:block;margin-bottom:6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.badge-seats-excl{background:#ede9fe;border:1px solid #c4b5fd;border-radius:5px;padding:1px 7px;font-size:.65rem;font-weight:700;color:#6d28d9;white-space:nowrap;flex-shrink:0}
 
 /* ── Legend ── */
 .legend{font-size:.7rem;color:#94a3b8;margin-top:8px}
@@ -729,6 +730,7 @@ function render() {
           style="font-size:.9rem;padding:2px 4px;color:#94a3b8;flex-shrink:0">${collapsed?'▸':'▾'}</button>
         <div class="color-dot" style="background:${p.color}"></div>
         <input class="party-name-input" id="pname_${p.id}" type="text" placeholder="Nome do partido / federação" value="${esc(p.name)}">
+        ${p.excluded && baselineSeats && baselineSeats[p.id] !== undefined ? `<span class="badge-seats-excl" title="Cadeiras no cenário sem exclusões">🪑 ${baselineSeats[p.id]} cadeira${baselineSeats[p.id]!==1?'s':''}</span>` : ''}
         <label class="exclude-wrap" title="Excluir deste cenário">
           <input type="checkbox" ${p.excluded?'checked':''} onchange="syncFromDOM();toggleExclude(${p.id})">
           <span>Excluir</span>
@@ -1008,7 +1010,14 @@ function calculate() {
   const seatsComparacao = baselineSeats
     ? active.map(p => ({ id: p.id, delta: p.totalVagas - (baselineSeats[p.id] ?? p.totalVagas) }))
     : null;
-  baselineSeats = {...currentSeatsMap};
+  // Preserva cadeiras dos partidos excluídos no baseline para exibição nos cards
+  const nextBaseline = {...currentSeatsMap};
+  if(baselineSeats) {
+    for(const p of excludedList) {
+      if(baselineSeats[p.id] !== undefined) nextBaseline[p.id] = baselineSeats[p.id];
+    }
+  }
+  baselineSeats = nextBaseline;
 
   renderResults({municipio, estado, cargo, cadeiras, totalVotos, qe, minVotos, threshold80,
     vagasDiretas, sobras, active, rounds, sobrasDasSobrasRounds, excludedList, seatsComparacao});
@@ -1035,10 +1044,19 @@ function renderResults(r) {
 
   // ── Excluded banner ──
   if(r.excludedList.length > 0) {
+    const totalCadExcl = r.excludedList.reduce((s,p) => s + (baselineSeats && baselineSeats[p.id] !== undefined ? baselineSeats[p.id] : 0), 0);
     html += `<div class="excluded-banner">
       <strong>⚠ Cenário com partidos excluídos</strong>
-      ${r.excludedList.map(p=>`<span style="background:#fee2e2;border-radius:4px;padding:1px 6px;font-size:.72rem;margin-right:4px">${p.name||'Sem nome'}</span>`).join('')}
-      foram excluídos deste cálculo.
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+        ${r.excludedList.map(p => {
+          const cad = baselineSeats && baselineSeats[p.id] !== undefined ? baselineSeats[p.id] : null;
+          return `<span style="display:inline-flex;align-items:center;gap:5px;background:#fee2e2;border:1px solid #fca5a5;border-radius:6px;padding:3px 8px;font-size:.72rem">
+            <span style="font-weight:700">${p.name||'Sem nome'}</span>
+            ${cad !== null ? `<span style="background:#ef4444;color:#fff;border-radius:4px;padding:1px 6px;font-weight:700;font-size:.68rem">🪑 ${cad} cad.</span>` : ''}
+          </span>`;
+        }).join('')}
+      </div>
+      ${totalCadExcl > 0 ? `<div style="font-size:.72rem;color:#991b1b;font-weight:600">Total redistribuído: <strong>${totalCadExcl} cadeira${totalCadExcl!==1?'s':''}</strong> que seriam desses partidos foram redistribuídas entre os demais.</div>` : '<div style="font-size:.72rem">Esses partidos foram excluídos deste cálculo.</div>'}
     </div>`;
   }
 

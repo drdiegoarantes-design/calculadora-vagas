@@ -157,6 +157,7 @@ def processar_candidatos(zip_path, generos=None):
                     continue
                 cargo_key = CARGOS[cd]
                 sigla, _ = normalizar_partido(row)
+                sg_part  = row.get("SG_PARTIDO","").strip()
                 nome  = row.get("NM_URNA_CANDIDATO","") or row.get("NM_CANDIDATO","")
                 votos = int(row.get("QT_VOTOS_NOMINAIS_VALIDOS","0") or 0)
                 sq    = row.get("SQ_CANDIDATO","")
@@ -169,6 +170,9 @@ def processar_candidatos(zip_path, generos=None):
                     g = generos.get(sq, "")
                     if g:
                         cand["genero"] = g
+                    # Armazena partido individual quando candidato está em federação
+                    if sg_part and sg_part not in NULOS and sg_part != sigla:
+                        cand["partido"] = sg_part
                     data[cargo_key][sigla].append(cand)
                     seen[cargo_key][key] = idx
                 count += 1

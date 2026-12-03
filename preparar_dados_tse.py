@@ -160,6 +160,9 @@ def processar_candidatos(zip_path, generos=None):
                         g = generos.get(sq, "")
                         if g:
                             cand["genero"] = g
+                        sg_part = row.get("SG_PARTIDO", "").strip()
+                        if sg_part and sg_part not in ("#NULO#", "#NULO", "") and sg_part != sigla:
+                            cand["partido"] = sg_part
                         uf_data[uf][mun][sigla].append(cand)
                         seen[key] = idx
                     count += 1

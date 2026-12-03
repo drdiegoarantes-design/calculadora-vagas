@@ -15,9 +15,10 @@ import os
 import sys
 
 CDN = "https://cdn.tse.jus.br/estatistica/sead/odsele"
-PARTIDO_URL  = f"{CDN}/votacao_partido_munzona/votacao_partido_munzona_2024.zip"
+PARTIDO_URL   = f"{CDN}/votacao_partido_munzona/votacao_partido_munzona_2024.zip"
 CANDIDATO_URL = f"{CDN}/votacao_candidato_munzona/votacao_candidato_munzona_2024.zip"
-OUTPUT_DIR   = "dados_tse"
+CONSULTA_URL  = f"{CDN}/consulta_cand/consulta_cand_2024.zip"
+OUTPUT_DIR    = "dados_tse"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -105,10 +106,31 @@ def processar_partidos(zip_path):
     print(f"\n  Índice salvo: {idx_path}  ({total} municípios em {len(municipios_index)} estados)")
 
 # ─────────────────────────────────────────────────────────
-def processar_candidatos(zip_path):
+def carregar_generos(zip_consulta, cargo="13"):
+    """Retorna dict {SQ_CANDIDATO: 'F'|'M'} a partir do consulta_cand."""
+    print("\n  Carregando gêneros do consulta_cand ...", end=" ", flush=True)
+    generos = {}
+    with zipfile.ZipFile(zip_consulta) as z:
+        arquivos = [f for f in z.namelist() if f.endswith(".csv") and "BRASIL" not in f]
+        for fname in arquivos:
+            with z.open(fname) as f:
+                reader = csv.DictReader(io.TextIOWrapper(f, encoding="latin-1"), delimiter=";")
+                for row in reader:
+                    if row.get("CD_CARGO") != cargo:
+                        continue
+                    sq = row.get("SQ_CANDIDATO", "")
+                    ds = row.get("DS_GENERO", "").upper()
+                    if sq and ds:
+                        generos[sq] = "F" if "FEM" in ds else "M"
+    print(f"OK ({len(generos)} candidatos)")
+    return generos
+
+# ─────────────────────────────────────────────────────────
+def processar_candidatos(zip_path, generos=None):
     print("\n[4/5] Processando candidatos por município ...")
     from collections import defaultdict
 
+    generos = generos or {}
     uf_data = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
 
     with zipfile.ZipFile(zip_path) as z:
@@ -119,13 +141,14 @@ def processar_candidatos(zip_path):
             with z.open(fname) as f:
                 reader = csv.DictReader(io.TextIOWrapper(f, encoding="latin-1"), delimiter=";")
                 count = 0
-                seen = defaultdict(int)   # (mun, sigla, nome_urna) -> votes index
+                seen = defaultdict(int)
                 for row in reader:
                     if row.get("CD_CARGO") != "13":
                         continue
                     mun   = row.get("NM_MUNICIPIO", "")
                     nome  = row.get("NM_URNA_CANDIDATO", "") or row.get("NM_CANDIDATO", "")
                     votos = int(row.get("QT_VOTOS_NOMINAIS_VALIDOS", "0") or 0)
+                    sq    = row.get("SQ_CANDIDATO", "")
                     sigla, _ = normalizar_partido(row)
 
                     key = (mun, sigla, nome)
@@ -133,7 +156,11 @@ def processar_candidatos(zip_path):
                         uf_data[uf][mun][sigla][seen[key]]["votos"] += votos
                     else:
                         idx = len(uf_data[uf][mun][sigla])
-                        uf_data[uf][mun][sigla].append({"nome": nome, "votos": votos})
+                        cand = {"nome": nome, "votos": votos}
+                        g = generos.get(sq, "")
+                        if g:
+                            cand["genero"] = g
+                        uf_data[uf][mun][sigla].append(cand)
                         seen[key] = idx
                     count += 1
             print(f"OK ({count} linhas)")
@@ -192,8 +219,9 @@ def main():
     print("  PREPARAÇÃO DE DADOS DO TSE — Eleições 2024")
     print("=" * 60)
 
-    zip_part  = os.path.join(OUTPUT_DIR, "partido_2024.zip")
-    zip_cand  = os.path.join(OUTPUT_DIR, "candidato_2024.zip")
+    zip_part    = os.path.join(OUTPUT_DIR, "partido_2024.zip")
+    zip_cand    = os.path.join(OUTPUT_DIR, "candidato_2024.zip")
+    zip_consulta = os.path.join(OUTPUT_DIR, "consulta_cand_2024.zip")
 
     print("\n[1/5] Baixando dados de partidos ...")
     baixar(PARTIDO_URL, zip_part, "Partidos")
@@ -203,7 +231,11 @@ def main():
     print("\n[3/5] Baixando dados de candidatos (arquivo grande ~100 MB) ...")
     baixar(CANDIDATO_URL, zip_cand, "Candidatos")
 
-    processar_candidatos(zip_cand)
+    print("\n[3b] Baixando consulta_cand (gênero dos candidatos) ...")
+    baixar(CONSULTA_URL, zip_consulta, "ConsultaCand")
+    generos = carregar_generos(zip_consulta, cargo="13")
+
+    processar_candidatos(zip_cand, generos=generos)
 
     processar_vagas(zip_cand)
 

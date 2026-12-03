@@ -60,6 +60,12 @@ input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,2
 .cand-row{display:flex;gap:6px;align-items:center;margin-bottom:5px}
 .cand-row input:first-of-type{flex:1}
 .cand-row input:nth-of-type(2){width:90px}
+.gender-btn{width:26px;height:26px;border-radius:50%;border:1.5px solid #e2e8f0;background:#f8fafc;font-size:.8rem;cursor:pointer;flex-shrink:0;transition:all .15s;padding:0;line-height:1}
+.gender-btn.g-f{background:#fce7f3;border-color:#f9a8d4;color:#be185d}
+.gender-btn.g-m{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8}
+.gender-btn.g-n{color:#94a3b8}
+.cand-name-f{border-left:3px solid #f472b6 !important}
+.cand-name-m{border-left:3px solid #60a5fa !important}
 
 /* ── Buttons ── */
 .btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:none;border-radius:7px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .15s}
@@ -72,7 +78,7 @@ input:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,2
 .btn-ghost:hover{background:#fef2f2;color:#ef4444}
 
 /* ── Calc button ── */
-.calc-footer{padding:12px 16px;border-top:1px solid #e2e8f0;background:#fff}
+.calc-bar{padding:10px 24px;background:#fff;border-bottom:2px solid #e2e8f0;display:flex;gap:10px;align-items:center}
 .btn-calc{width:100%;padding:12px;background:linear-gradient(135deg,#059669,#047857);color:#fff;border:none;border-radius:9px;font-size:.95rem;font-weight:700;cursor:pointer;transition:opacity .15s;letter-spacing:.3px}
 .btn-calc:hover{opacity:.92}
 .btn-calc:active{transform:scale(.99)}
@@ -147,6 +153,59 @@ tbody tr:hover{background:#f8fafc}
   .panel-left{max-height:none}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ── Tab bar ── */
+.tab-bar{display:flex;gap:0;background:#1e3a8a;padding:0 24px;border-bottom:1px solid rgba(255,255,255,.1)}
+.tab-btn{padding:10px 20px;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.65);background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;transition:color .15s,border-color .15s;letter-spacing:.03em;white-space:nowrap}
+.tab-btn.active{color:#fff;border-bottom-color:#38bdf8}
+.tab-btn:hover:not(.active){color:rgba(255,255,255,.9)}
+
+/* ── 2026 TSE box ── */
+.tse26-box{background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:9px;padding:12px;margin-bottom:14px}
+.cargo-selector{display:flex;gap:8px;margin-bottom:10px}
+.cargo-btn{flex:1;padding:9px 6px;border:1.5px solid #d8b4fe;border-radius:8px;background:#fff;font-size:.78rem;font-weight:700;color:#6b21a8;cursor:pointer;text-align:center;transition:all .15s}
+.cargo-btn.active{background:#7c3aed;color:#fff;border-color:#7c3aed}
+
+/* ══ MAPA DO VOTO ══ */
+.mv-section{background:#0f172a;min-height:calc(100vh - 99px);color:#f8fafc}
+.mv-body{padding:20px 28px;max-width:1400px;margin:0 auto}
+.mv-cand-block{background:#111827;border-radius:12px;padding:16px 20px;border:1px solid #1e293b;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.mv-cand-name{font-size:1.4rem;font-weight:800;color:#38bdf8}
+.mv-badge{background:#1e3a8a;color:#93c5fd;border-radius:20px;padding:3px 10px;font-size:.7rem;font-weight:700;display:inline-block;margin-right:6px}
+.mv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.mv-stat{background:#1e293b;border-radius:10px;padding:16px;border:1px solid #334155}
+.mv-stat-val{font-size:1.5rem;font-weight:800;color:#38bdf8}
+.mv-stat-lbl{font-size:.68rem;color:#94a3b8;margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.mv-stat-sub{font-size:.64rem;color:#475569;margin-top:2px}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.mv-card{background:#1e293b;border-radius:10px;padding:16px;border:1px solid #334155;margin-bottom:16px}
+.mv-card:last-child{margin-bottom:0}
+.mv-card-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#64748b;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #2d3f55}
+.mv-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.mv-bar-name{font-size:.75rem;color:#e2e8f0;width:140px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-bar-track{flex:1;height:5px;background:#334155;border-radius:3px;overflow:hidden}
+.mv-bar-fill{height:100%;background:linear-gradient(90deg,#0369a1,#38bdf8);border-radius:3px}
+.mv-bar-votes{font-size:.73rem;color:#94a3b8;width:55px;text-align:right;flex-shrink:0}
+.mv-bar-pct{font-size:.68rem;color:#475569;width:42px;text-align:right;flex-shrink:0}
+.mv-form-section{background:#1e293b;border-radius:12px;padding:18px 20px;border:1px solid #334155;margin-bottom:20px}
+.mv-form-section input,.mv-form-section select{background:#0f172a;border:1.5px solid #334155;color:#f8fafc;border-radius:7px;padding:7px 10px;font-size:.84rem;width:100%}
+.mv-form-section input:focus,.mv-form-section select:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.15)}
+.mv-form-section input::placeholder{color:#475569}
+.mv-form-label{font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;display:block}
+.mv-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.mv-tbl thead th{background:#0f172a;color:#64748b;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid #334155}
+.mv-tbl thead th:not(:first-child){text-align:right}
+.mv-tbl tbody td{padding:7px 10px;border-bottom:1px solid #1a2740;color:#e2e8f0;vertical-align:middle}
+.mv-tbl tbody td:not(:first-child){text-align:right}
+.mv-tbl tbody tr:hover{background:#162032}
+.mv-tbl tbody tr:last-child td{border-bottom:none}
+.mv-conc-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #2d3f55}
+.mv-conc-row:last-child{border-bottom:none}
+.mv-conc-lbl{font-size:.75rem;color:#94a3b8;width:130px;flex-shrink:0}
+.mv-conc-bar{flex:1;height:5px;background:#334155;border-radius:3px;overflow:hidden}
+.mv-conc-fill{height:100%;background:#7c3aed;border-radius:3px}
+.mv-conc-pct{font-size:.78rem;font-weight:700;color:#a78bfa;width:35px;text-align:right}
+#mapaLeafletEl{height:500px;border-radius:10px;border:1px solid #334155;overflow:hidden}
 </style>
 </head>
 <body>
@@ -156,8 +215,18 @@ tbody tr:hover{background:#f8fafc}
     <h1>⚖ Calculadora de Vagas Legislativas</h1>
     <div class="sub">Sistema Proporcional — Método D'Hondt · Código Eleitoral Art. 106</div>
   </div>
-  <div class="header-badge">TSE 2024</div>
+  <div class="header-badge" id="headerBadge">TSE 2024</div>
 </header>
+<div class="tab-bar">
+  <button class="tab-btn active" id="tab2024Btn" onclick="switchTab('2024')">🏛 Vereadores 2024</button>
+  <button class="tab-btn" id="tab2026Btn" onclick="switchTab('2026')">🗳 Deputados 2026 — PA</button>
+  <button class="tab-btn" id="tabMapaBtn" onclick="switchTab('mapa')">🗺 Mapa do Voto</button>
+</div>
+
+<div class="calc-bar">
+  <button class="btn-calc" onclick="calculate()" style="max-width:320px">▶&nbsp; CALCULAR RESULTADO</button>
+  <span id="calcBarHint" style="font-size:.75rem;color:#94a3b8">Preencha os dados e clique para calcular</span>
+</div>
 
 <div class="layout">
 
@@ -165,7 +234,36 @@ tbody tr:hover{background:#f8fafc}
   <div class="panel-left">
     <div class="panel-left-inner" id="leftPanel">
 
-      <!-- ══ TSE SEARCH ══ -->
+      <!-- ══ TSE 2026 BOX ══ -->
+      <div id="tse26Box" class="tse26-box" style="display:none">
+        <div style="font-size:.72rem;color:#6b21a8;margin-bottom:10px;font-weight:700">
+          🗳 Eleições Gerais 2026 — Estado do Pará
+        </div>
+        <div class="cargo-selector">
+          <button class="cargo-btn active" id="cargo26_est" onclick="setCargo26('DEP_ESTADUAL')">
+            Dep. Estadual<br><span style="font-size:.68rem;font-weight:400;opacity:.85">41 vagas · ALEPA</span>
+          </button>
+          <button class="cargo-btn" id="cargo26_fed" onclick="setCargo26('DEP_FEDERAL')">
+            Dep. Federal<br><span style="font-size:.68rem;font-weight:400;opacity:.85">17 vagas · Câmara</span>
+          </button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button onclick="carregarDoTSE2026().then(()=>calculate())" style="background:#7c3aed;color:#fff;flex:1;padding:9px;border:none;border-radius:7px;font-weight:700;cursor:pointer;font-size:.82rem">
+            ⬇▶ Carregar + Calcular
+          </button>
+          <label style="display:flex;align-items:center;gap:4px;font-size:.68rem;color:#475569;cursor:pointer;white-space:nowrap">
+            <input type="checkbox" id="tse26_incluir_cands" checked style="accent-color:#7c3aed"> Com candidatos
+          </label>
+        </div>
+        <div id="tse26Status" style="margin-top:8px;font-size:.73rem;display:none"></div>
+        <div id="tse26SetupMsg" style="margin-top:8px;font-size:.71rem;color:#7c3aed;display:none;background:#f5f3ff;border-radius:6px;padding:8px">
+          ⚠ Dados 2026 não encontrados.<br>Execute no terminal:<br>
+          <code style="background:#ede9fe;border-radius:4px;padding:2px 6px;font-size:.75rem">python preparar_dados_tse_2026.py</code>
+        </div>
+      </div>
+
+      <!-- ══ TSE SEARCH 2024 ══ -->
+      <div id="tse24Section">
       <div class="sec-label">Buscar no TSE (automático)</div>
       <div id="tseBox" style="background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:9px;padding:12px;margin-bottom:14px">
         <div style="font-size:.72rem;color:#0369a1;margin-bottom:8px;font-weight:600">
@@ -205,6 +303,7 @@ tbody tr:hover{background:#f8fafc}
           <code style="background:#ede9fe;border-radius:4px;padding:2px 6px;font-size:.75rem">python preparar_dados_tse.py</code>
         </div>
       </div>
+      </div><!-- /#tse24Section -->
 
       <div class="sec-label">Configuração</div>
       <div class="config-grid">
@@ -229,10 +328,6 @@ tbody tr:hover{background:#f8fafc}
       </div>
 
     </div><!-- /panel-left-inner -->
-
-    <div class="calc-footer">
-      <button class="btn-calc" onclick="calculate()">▶&nbsp; CALCULAR RESULTADO</button>
-    </div>
   </div>
   <!-- /LEFT -->
 
@@ -248,6 +343,131 @@ tbody tr:hover{background:#f8fafc}
   <!-- /RIGHT -->
 
 </div><!-- /layout -->
+
+<!-- ══ MAPA DO VOTO ══ -->
+<div id="mapaVotoSection" class="mv-section" style="display:none">
+  <div class="mv-body">
+
+    <!-- Formulário de entrada -->
+    <div class="mv-form-section">
+      <div style="font-size:.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Dados do Candidato</div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px">
+        <div><label class="mv-form-label">Nome do Candidato</label><input type="text" id="mv_nome" placeholder="Ex: Patricia Rodrigues"></div>
+        <div><label class="mv-form-label">Partido</label><input type="text" id="mv_partido" placeholder="Ex: PL"></div>
+        <div><label class="mv-form-label">Cargo</label>
+          <select id="mv_cargo" style="background:#0f172a;border:1.5px solid #334155;color:#f8fafc;border-radius:7px;padding:7px 10px;font-size:.84rem;width:100%">
+            <option>Dep. Federal</option><option>Dep. Estadual</option>
+            <option>Vereador</option><option>Senador</option><option>Governador</option>
+          </select>
+        </div>
+        <div><label class="mv-form-label">Ano</label>
+          <select id="mv_ano" style="background:#0f172a;border:1.5px solid #334155;color:#f8fafc;border-radius:7px;padding:7px 10px;font-size:.84rem;width:100%">
+            <option>2026</option><option>2024</option><option>2022</option><option>2020</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+        <div><label class="mv-form-label">Nome de Urna</label><input type="text" id="mv_urna" placeholder="Ex: PATRICIA RODRIGUES"></div>
+        <div><label class="mv-form-label">Total de Votos Válidos (estado)</label><input type="number" id="mv_totalValidos" placeholder="Ex: 4832237 — necessário para calcular %"></div>
+      </div>
+
+      <div style="font-size:.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Votos por Município</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+        <button onclick="mvAbrirImport()" style="background:#1d4ed8;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:.78rem;font-weight:700;cursor:pointer">⬆ Importar CSV</button>
+        <button onclick="mvAdicionarLinha()" style="background:#334155;color:#94a3b8;border:1.5px solid #475569;border-radius:7px;padding:7px 14px;font-size:.78rem;font-weight:600;cursor:pointer">+ Linha</button>
+        <span style="font-size:.7rem;color:#475569">Formato: MUNICÍPIO;VOTOS · aceita vírgula ou tab como separador</span>
+      </div>
+      <div id="mvLinhasContainer" style="max-height:220px;overflow-y:auto;border:1px solid #334155;border-radius:8px;padding:8px;background:#0f172a"></div>
+
+      <div style="display:flex;gap:10px;margin-top:16px;align-items:center">
+        <button onclick="mvCalcular()" style="background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;border:none;border-radius:8px;padding:10px 28px;font-size:.9rem;font-weight:700;cursor:pointer;letter-spacing:.3px">▶ Gerar Análise</button>
+        <button onclick="mvLimpar()" style="background:#1e293b;color:#64748b;border:1.5px solid #334155;border-radius:8px;padding:10px 16px;font-size:.82rem;font-weight:600;cursor:pointer">Limpar</button>
+        <span id="mvStatus" style="font-size:.75rem;color:#64748b"></span>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div id="mvResultado" style="display:none">
+
+      <!-- Cabeçalho candidato -->
+      <div class="mv-cand-block">
+        <div>
+          <div style="font-size:.68rem;color:#7c3aed;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px" id="mv_cargo_display"></div>
+          <div class="mv-cand-name" id="mv_nome_display"></div>
+          <div style="margin-top:6px">
+            <span class="mv-badge" id="mv_partido_display"></span>
+            <span style="font-size:.73rem;color:#64748b" id="mv_urna_display"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="mv-stats" id="mvStatsCards"></div>
+
+      <!-- Grid: municípios + concentração/redutos -->
+      <div class="mv-grid">
+        <div class="mv-card">
+          <div class="mv-card-title">Municípios com mais votos</div>
+          <div id="mvMunBarras"></div>
+        </div>
+        <div>
+          <div class="mv-card">
+            <div class="mv-card-title">Concentração do voto</div>
+            <div id="mvConcentracao"></div>
+            <div style="font-size:.67rem;color:#475569;margin-top:10px" id="mvConcentracaoSub"></div>
+          </div>
+          <div class="mv-card">
+            <div class="mv-card-title">Redutos — maior % dos válidos</div>
+            <div id="mvRedutos"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela completa -->
+      <div class="mv-card" style="margin-bottom:20px">
+        <div class="mv-card-title">Votação por município — completo</div>
+        <div style="margin-bottom:10px">
+          <input type="text" id="mvFiltroMun" oninput="mvFiltrarTabela()" placeholder="🔍 Filtrar município..."
+            style="background:#0f172a;border:1.5px solid #334155;color:#f8fafc;border-radius:7px;padding:7px 10px;font-size:.82rem;width:240px">
+        </div>
+        <div class="tbl-wrap">
+          <table class="mv-tbl">
+            <thead><tr>
+              <th style="text-align:left">Município</th>
+              <th>Votos</th>
+              <th>% do Total</th>
+              <th>% dos Válidos</th>
+              <th style="width:100px;text-align:center">Barra</th>
+            </tr></thead>
+            <tbody id="mvTabelaBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mapa -->
+      <div class="mv-card" style="margin-bottom:28px">
+        <div class="mv-card-title">Mapa — distribuição de votos no Pará</div>
+        <div style="font-size:.7rem;color:#475569;margin-bottom:10px">Intensidade proporcional ao nº de votos. Passe o mouse para ver o município. Azul mais intenso = mais votos.</div>
+        <div id="mapaLeafletEl"></div>
+        <div style="font-size:.65rem;color:#334155;margin-top:6px">GeoJSON: IBGE 2024 · Municípios sem dados em cinza escuro.</div>
+      </div>
+
+    </div><!-- /mvResultado -->
+  </div><!-- /mv-body -->
+
+  <!-- Modal Import CSV -->
+  <div id="mvImportModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;align-items:center;justify-content:center" onclick="if(event.target===this)mvFecharImport()">
+    <div style="background:#1e293b;border-radius:12px;padding:24px;width:500px;max-width:95vw;border:1px solid #334155">
+      <h3 style="font-size:.9rem;font-weight:700;margin-bottom:8px;color:#f8fafc">Importar votos por município</h3>
+      <p style="font-size:.75rem;color:#64748b;margin-bottom:12px">Cole dados no formato <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px">MUNICÍPIO;VOTOS</code> (uma por linha). Aceita ponto e vírgula, vírgula ou tab.</p>
+      <textarea id="mvImportText" style="width:100%;height:180px;border:1.5px solid #334155;border-radius:7px;padding:10px;font-size:.82rem;resize:vertical;background:#0f172a;color:#f8fafc;font-family:monospace" placeholder="Santarém;603&#10;Belém;112&#10;Mojuí dos Campos;47&#10;Ananindeua;42"></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+        <button onclick="mvFecharImport()" style="background:#334155;color:#94a3b8;border:none;border-radius:7px;padding:8px 16px;font-size:.78rem;font-weight:600;cursor:pointer">Cancelar</button>
+        <button onclick="mvDoImport()" style="background:#1d4ed8;color:#fff;border:none;border-radius:7px;padding:8px 16px;font-size:.78rem;font-weight:700;cursor:pointer">Importar</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /mapaVotoSection -->
 
 <!-- ══ IMPORT MODAL ══ -->
 <div id="importModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center" onclick="closeImport(event)">
@@ -275,7 +495,118 @@ const COLORS = [
 let parties = [];
 let partySeq = 0;
 let candSeq = 0;
-let baselineSeats = null; // armazena cálculo anterior para comparação de vagas
+let baselineSeats = null;
+let currentTab = '2024';
+let currentCargo26 = 'DEP_ESTADUAL';
+
+const VAGAS_2026 = { DEP_ESTADUAL: 41, DEP_FEDERAL: 17 };
+
+// ── Tab switching ──
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tab2024Btn').classList.toggle('active', tab === '2024');
+  document.getElementById('tab2026Btn').classList.toggle('active', tab === '2026');
+  document.getElementById('tabMapaBtn').classList.toggle('active', tab === 'mapa');
+
+  const isCalc = tab === '2024' || tab === '2026';
+  document.querySelector('.layout').style.display  = isCalc ? 'grid' : 'none';
+  document.querySelector('.calc-bar').style.display = isCalc ? 'flex' : 'none';
+  document.getElementById('mapaVotoSection').style.display = tab === 'mapa' ? '' : 'none';
+  document.getElementById('tse24Section').style.display = tab === '2024' ? '' : 'none';
+  document.getElementById('tse26Box').style.display    = tab === '2026' ? '' : 'none';
+  document.getElementById('headerBadge').textContent   =
+    tab === '2024' ? 'TSE 2024' : tab === '2026' ? 'TSE 2026' : 'Mapa do Voto';
+
+  if (isCalc) {
+    parties = []; partySeq = 0; candSeq = 0; baselineSeats = null;
+    if (tab === '2026') {
+      document.getElementById('municipio').value = 'Pará';
+      document.getElementById('estado').value = 'PA';
+      document.getElementById('cargo').value = 'Deputado Estadual';
+      document.getElementById('cadeiras').value = VAGAS_2026.DEP_ESTADUAL;
+    } else {
+      document.getElementById('municipio').value = '';
+      document.getElementById('estado').value = '';
+      document.getElementById('cargo').value = 'Vereador';
+      document.getElementById('cadeiras').value = '';
+    }
+    document.getElementById('resultsContainer').innerHTML = '';
+    render();
+  } else {
+    // Aba mapa do voto
+    if (mvLinhas.length === 0) mvInicializarLinhas();
+    if (mvLeaflet) setTimeout(() => mvLeaflet.invalidateSize(), 150);
+  }
+}
+
+function setCargo26(cargo) {
+  currentCargo26 = cargo;
+  document.getElementById('cargo26_est').classList.toggle('active', cargo === 'DEP_ESTADUAL');
+  document.getElementById('cargo26_fed').classList.toggle('active', cargo === 'DEP_FEDERAL');
+  document.getElementById('cargo').value = cargo === 'DEP_ESTADUAL' ? 'Deputado Estadual' : 'Deputado Federal';
+  document.getElementById('cadeiras').value = VAGAS_2026[cargo];
+}
+
+// ── Carregar dados TSE 2026 ──
+async function carregarDoTSE2026() {
+  const comCands = document.getElementById('tse26_incluir_cands').checked;
+  const cargo = currentCargo26;
+
+  document.getElementById('tse26Status').style.display = 'none';
+  document.getElementById('tse26SetupMsg').style.display = 'none';
+  showTSE26Status('⏳ Carregando...');
+
+  try {
+    const pRes = await fetch(`dados_tse/PARTIDOS_PA_2026.json`);
+    if (!pRes.ok) { showTSE26Setup(); return; }
+    const pData = await pRes.json();
+
+    const partidos = pData[cargo];
+    if (!partidos) { showTSE26Status(`❌ Cargo "${cargo}" não encontrado nos dados.`, false); return; }
+
+    let candData = {};
+    if (comCands) {
+      try {
+        const cRes = await fetch(`dados_tse/CANDIDATOS_PA_2026.json`);
+        if (cRes.ok) { const all = await cRes.json(); candData = all[cargo] || {}; }
+      } catch(e) {}
+    }
+
+    setCargo26(cargo);
+    parties = []; partySeq = 0; candSeq = 0; baselineSeats = null;
+
+    for (const p of partidos) {
+      const id = ++partySeq;
+      const cands = (candData[p.sigla] || []).map(c => ({id: ++candSeq, name: c.nome, votes: String(c.votos), gender: c.genero || ''}));
+      const votosLeg = p.votos_leg || 0;
+      const nomCands = cands.reduce((s,c)=>s+(parseFloat(c.votes)||0), 0);
+      const temCands = cands.length > 0;
+      parties.push({
+        id, name: p.nome || p.sigla,
+        votes: temCands ? String(nomCands + votosLeg) : String(p.votos),
+        votosLeg, candidates: cands, excluded: false, autoSum: temCands,
+        color: COLORS[(parties.length) % COLORS.length]
+      });
+    }
+
+    render();
+    const totalV = partidos.reduce((s,p)=>s+p.votos,0);
+    showTSE26Status(`✅ ${partidos.length} partidos · ${totalV.toLocaleString('pt-BR')} votos válidos`, true);
+  } catch(e) {
+    showTSE26Status('❌ Erro ao carregar dados: ' + e.message, false);
+  }
+}
+
+function showTSE26Status(msg, ok=true) {
+  const el = document.getElementById('tse26Status');
+  el.style.display = 'block';
+  el.style.color = ok ? '#065f46' : '#7f1d1d';
+  el.textContent = msg;
+}
+function showTSE26Setup() {
+  document.getElementById('tse26SetupMsg').style.display = 'block';
+  showTSE26Status('Dados 2026 não encontrados.', false);
+}
 
 // ════════════════════════════════════════════════════════════
 //  PARTY MANAGEMENT
@@ -293,7 +624,22 @@ function removeParty(id) {
 
 function toggleExclude(id) {
   const p = getP(id);
-  if(p) { p.excluded = !p.excluded; render(); }
+  if(p) { p.excluded = !p.excluded; render(); calculate(); }
+}
+
+function toggleCollapse(id) {
+  const p = getP(id);
+  if(p) { p.collapsed = !p.collapsed; render(); }
+}
+
+function toggleGender(pid, cid) {
+  const p = getP(pid);
+  if(!p) return;
+  const c = p.candidates.find(c => c.id === cid);
+  if(!c) return;
+  const cycle = {'': 'F', 'F': 'M', 'M': ''};
+  c.gender = cycle[c.gender || ''];
+  render();
 }
 
 function toggleAutoSum(id) {
@@ -357,9 +703,12 @@ function render() {
     const autoVotes = p.autoSum ? (nomVotes + (p.votosLeg||0)) : null;
     const displayVotes = p.autoSum ? (autoVotes > 0 ? autoVotes : '') : p.votes;
 
+    const collapsed = p.collapsed || false;
     return `
     <div class="party-card ${p.excluded?'excluded':''}" id="pc_${p.id}">
       <div class="party-header">
+        <button class="btn-ghost" onclick="syncFromDOM();toggleCollapse(${p.id})" title="${collapsed?'Expandir':'Recolher'}"
+          style="font-size:.9rem;padding:2px 4px;color:#94a3b8;flex-shrink:0">${collapsed?'▸':'▾'}</button>
         <div class="color-dot" style="background:${p.color}"></div>
         <input class="party-name-input" id="pname_${p.id}" type="text" placeholder="Nome do partido / federação" value="${esc(p.name)}">
         <label class="exclude-wrap" title="Excluir deste cenário">
@@ -368,7 +717,7 @@ function render() {
         </label>
         <button class="btn-remove" onclick="syncFromDOM();removeParty(${p.id})" title="Remover">✕</button>
       </div>
-      <div class="party-body">
+      <div class="party-body" ${collapsed?'style="display:none"':''}>
         <div class="votes-row">
           <label class="fl" style="white-space:nowrap">Votos do partido:</label>
           <input type="number" id="pvotes_${p.id}" min="0" placeholder="0"
@@ -382,13 +731,19 @@ function render() {
         ${(p.votosLeg>0) ? `<div style="font-size:.67rem;color:#0369a1;margin-bottom:6px;margin-top:-4px">ℹ ${p.votosLeg.toLocaleString('pt-BR')} votos de legenda incluídos (fixos)</div>` : ''}
 
         <div class="cands-label">Candidatos <span style="text-transform:none;font-weight:400;font-size:.65rem">(opcional)</span></div>
-        ${p.candidates.map(c => `
+        ${p.candidates.map(c => {
+          const g = c.gender || '';
+          const gClass = g==='F'?'g-f':g==='M'?'g-m':'g-n';
+          const gIcon  = g==='F'?'♀':g==='M'?'♂':'·';
+          const nameClass = g==='F'?'cand-name-f':g==='M'?'cand-name-m':'';
+          return `
           <div class="cand-row">
-            <input type="text" id="cname_${p.id}_${c.id}" placeholder="Nome do candidato" value="${esc(c.name)}">
+            <button class="gender-btn ${gClass}" onclick="syncFromDOM();toggleGender(${p.id},${c.id})" title="Gênero: clique para alternar">${gIcon}</button>
+            <input type="text" id="cname_${p.id}_${c.id}" class="${nameClass}" placeholder="Nome do candidato" value="${esc(c.name)}">
             <input type="number" id="cvotes_${p.id}_${c.id}" min="0" placeholder="Votos" value="${esc(c.votes)}" style="width:90px">
             <button class="btn-ghost" onclick="syncFromDOM();removeCandidate(${p.id},${c.id})">✕</button>
-          </div>
-        `).join('')}
+          </div>`;
+        }).join('')}
         <button class="btn btn-outline btn-xs" onclick="syncFromDOM();addCandidate(${p.id})" style="margin-top:2px">+ Candidato</button>
       </div>
     </div>`;
@@ -963,7 +1318,7 @@ async function carregarDoTSE() {
     for (const p of partidos) {
       const id = ++partySeq;
       const cands = (candData[p.sigla] || []).map(c => ({
-        id: ++candSeq, name: c.nome, votes: String(c.votos)
+        id: ++candSeq, name: c.nome, votes: String(c.votos), gender: c.genero || ''
       }));
       // votosLeg = votos de legenda do partido (não atribuídos a candidatos).
       // Ficam fixos — só candidatos individuais podem ser removidos.
@@ -1006,6 +1361,313 @@ async function carregarDoTSE() {
 (function init() {
   render();
 })();
+
+// ════════════════════════════════════════════════════════════
+//  MAPA DO VOTO
+// ════════════════════════════════════════════════════════════
+let mvLinhas = [];
+let mvSeq    = 0;
+let mvLeaflet = null;
+let mvIbgeMuns = {}; // nome_normalizado → código IBGE
+let mvGeoJSON  = null;
+let mvLeafletLayer = null;
+let mvLeafletLoaded = false;
+
+function mvNorm(s) {
+  return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().trim();
+}
+
+function mvInicializarLinhas() {
+  for (let i = 0; i < 6; i++) mvLinhas.push({id: ++mvSeq, municipio:'', votos:''});
+  mvRenderLinhas();
+}
+
+function mvRenderLinhas() {
+  document.getElementById('mvLinhasContainer').innerHTML = mvLinhas.map(l => `
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:5px">
+      <input type="text" id="mvmun_${l.id}" value="${l.municipio}" placeholder="Município"
+        style="flex:1;background:#111827;border:1.5px solid #334155;color:#f8fafc;border-radius:6px;padding:5px 8px;font-size:.82rem;text-transform:uppercase"
+        oninput="this.value=this.value.toUpperCase()">
+      <input type="number" id="mvvot_${l.id}" value="${l.votos}" placeholder="Votos" min="0"
+        style="width:90px;background:#111827;border:1.5px solid #334155;color:#f8fafc;border-radius:6px;padding:5px 8px;font-size:.82rem">
+      <button onclick="mvRemoverLinha(${l.id})"
+        style="background:none;border:none;color:#475569;cursor:pointer;font-size:.85rem;padding:2px 5px;border-radius:4px"
+        onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#475569'">✕</button>
+    </div>`).join('');
+}
+
+function mvSyncLinhas() {
+  mvLinhas.forEach(l => {
+    const mEl = document.getElementById(`mvmun_${l.id}`);
+    const vEl = document.getElementById(`mvvot_${l.id}`);
+    if (mEl) l.municipio = mEl.value.trim();
+    if (vEl) l.votos = vEl.value;
+  });
+}
+
+function mvAdicionarLinha() {
+  mvSyncLinhas();
+  mvLinhas.push({id: ++mvSeq, municipio:'', votos:''});
+  mvRenderLinhas();
+}
+
+function mvRemoverLinha(id) {
+  mvSyncLinhas();
+  mvLinhas = mvLinhas.filter(l => l.id !== id);
+  if (mvLinhas.length === 0) mvLinhas.push({id: ++mvSeq, municipio:'', votos:''});
+  mvRenderLinhas();
+}
+
+function mvAbrirImport() {
+  const m = document.getElementById('mvImportModal');
+  m.style.display = 'flex';
+  document.getElementById('mvImportText').value = '';
+  document.getElementById('mvImportText').focus();
+}
+
+function mvFecharImport() {
+  document.getElementById('mvImportModal').style.display = 'none';
+}
+
+function mvDoImport() {
+  const txt = document.getElementById('mvImportText').value.trim();
+  const novas = [];
+  txt.split('\n').forEach(line => {
+    const p = line.split(/[;,\t]/);
+    if (p.length >= 2) {
+      const mun = p[0].trim().toUpperCase();
+      const vot = parseInt(p[1].replace(/\D/g,'')) || 0;
+      if (mun) novas.push({id: ++mvSeq, municipio: mun, votos: String(vot)});
+    }
+  });
+  if (novas.length > 0) { mvLinhas = novas; mvRenderLinhas(); mvFecharImport(); }
+}
+
+function mvLimpar() {
+  mvLinhas = []; mvSeq = 0;
+  ['mv_nome','mv_partido','mv_urna','mv_totalValidos'].forEach(id => {
+    const el = document.getElementById(id); if(el) el.value = '';
+  });
+  document.getElementById('mvResultado').style.display = 'none';
+  mvInicializarLinhas();
+}
+
+function mvFmt(n) { return (n||0).toLocaleString('pt-BR'); }
+
+async function mvCalcular() {
+  mvSyncLinhas();
+  const dados = mvLinhas
+    .filter(l => l.municipio && parseInt(l.votos) > 0)
+    .map(l => ({ municipio: l.municipio.toUpperCase(), votos: parseInt(l.votos)||0 }))
+    .sort((a,b) => b.votos - a.votos);
+
+  if (dados.length === 0) { alert('Insira pelo menos um município com votos.'); return; }
+
+  const nome     = document.getElementById('mv_nome').value.trim() || 'Candidato';
+  const partido  = document.getElementById('mv_partido').value.trim() || '';
+  const cargo    = document.getElementById('mv_cargo').value;
+  const urna     = document.getElementById('mv_urna').value.trim();
+  const totalValidos = parseInt(document.getElementById('mv_totalValidos').value) || 0;
+  const totalVotos   = dados.reduce((s,d) => s + d.votos, 0);
+
+  // Cabeçalho
+  document.getElementById('mv_cargo_display').textContent  = `— ${cargo} · ${document.getElementById('mv_ano').value}`;
+  document.getElementById('mv_nome_display').textContent   = nome;
+  document.getElementById('mv_partido_display').textContent = partido;
+  document.getElementById('mv_urna_display').textContent   = urna;
+
+  // Stats
+  const pctValStr = totalValidos > 0 ? (totalVotos/totalValidos*100).toFixed(2)+'%' : 'n/a';
+  const top5sum   = dados.slice(0,5).reduce((s,d)=>s+d.votos,0);
+  const pctTop5   = totalVotos > 0 ? Math.round(top5sum/totalVotos*100) : 0;
+  document.getElementById('mvStatsCards').innerHTML = `
+    <div class="mv-stat">
+      <div class="mv-stat-val">${mvFmt(totalVotos)}</div>
+      <div class="mv-stat-lbl">Total de votos</div>
+      <div class="mv-stat-sub">${pctValStr} dos votos válidos</div>
+    </div>
+    <div class="mv-stat">
+      <div class="mv-stat-val">${dados.length}</div>
+      <div class="mv-stat-lbl">Municípios com voto</div>
+      <div class="mv-stat-sub">dos 144 municípios do PA</div>
+    </div>
+    <div class="mv-stat">
+      <div class="mv-stat-val">${pctTop5}%</div>
+      <div class="mv-stat-lbl">Concentração — top 5</div>
+      <div class="mv-stat-sub">${dados.slice(0,5).map(d=>d.municipio).join(', ').substring(0,55)}</div>
+    </div>
+    <div class="mv-stat">
+      <div class="mv-stat-val">${mvFmt(dados[0]?.votos||0)}</div>
+      <div class="mv-stat-lbl">Maior reduto</div>
+      <div class="mv-stat-sub">${dados[0]?.municipio||'–'}</div>
+    </div>`;
+
+  // Barras municipios (top 15)
+  const top15 = dados.slice(0,15);
+  const maxV  = top15[0]?.votos||1;
+  document.getElementById('mvMunBarras').innerHTML = top15.map(d => {
+    const pctT = totalVotos   > 0 ? (d.votos/totalVotos*100).toFixed(1)   : '–';
+    const pctV = totalValidos > 0 ? (d.votos/totalValidos*100).toFixed(2) : '–';
+    return `<div class="mv-bar-row">
+      <div class="mv-bar-name" title="${d.municipio}">${d.municipio}</div>
+      <div class="mv-bar-track"><div class="mv-bar-fill" style="width:${Math.round(d.votos/maxV*100)}%"></div></div>
+      <div class="mv-bar-votes">${mvFmt(d.votos)}</div>
+      <div class="mv-bar-pct">${pctV!=='–'?pctV+'%':''}</div>
+    </div>`;
+  }).join('');
+
+  // Concentração
+  document.getElementById('mvConcentracao').innerHTML =
+    [1,5,10,20,50].map(n => {
+      const soma = dados.slice(0,n).reduce((s,d)=>s+d.votos,0);
+      const pct  = totalVotos>0 ? Math.round(soma/totalVotos*100) : 0;
+      return `<div class="mv-conc-row">
+        <div class="mv-conc-lbl">Top ${n} município${n>1?'s':''}</div>
+        <div class="mv-conc-bar"><div class="mv-conc-fill" style="width:${pct}%"></div></div>
+        <div class="mv-conc-pct">${pct}%</div>
+      </div>`;
+    }).join('');
+  document.getElementById('mvConcentracaoSub').textContent =
+    `${dados.length} municípios com pelo menos um voto.`;
+
+  // Redutos (maior % dos válidos)
+  const mediaEst = totalValidos>0 ? totalVotos/totalValidos*100 : null;
+  const redutos  = totalValidos>0
+    ? dados.filter(d=>d.votos>=3)
+        .map(d=>({...d, pctV: d.votos/totalValidos*100}))
+        .sort((a,b)=>b.pctV-a.pctV).slice(0,8)
+    : dados.slice(0,8).map(d=>({...d,pctV:null}));
+  document.getElementById('mvRedutos').innerHTML = redutos.map(d => {
+    const pS  = d.pctV!==null ? d.pctV.toFixed(2)+'%' : '–';
+    const mlt = mediaEst&&d.pctV!==null ? ` · ${(d.pctV/mediaEst).toFixed(1)}× a média` : '';
+    return `<div class="mv-bar-row" style="margin-bottom:9px">
+      <div class="mv-bar-name" title="${d.municipio}">${d.municipio}</div>
+      <div style="font-size:.75rem;color:#38bdf8;font-weight:700;flex:1">${pS}</div>
+      <div style="font-size:.68rem;color:#475569">${mvFmt(d.votos)} votos${mlt}</div>
+    </div>`;
+  }).join('');
+
+  // Tabela completa
+  document.getElementById('mvTabelaBody').innerHTML = dados.map(d => {
+    const pctT = totalVotos   > 0 ? (d.votos/totalVotos*100).toFixed(1)+'%'   : '–';
+    const pctV = totalValidos > 0 ? (d.votos/totalValidos*100).toFixed(2)+'%' : '–';
+    const barW = Math.round(d.votos/(dados[0].votos||1)*100);
+    return `<tr data-mun="${d.municipio}">
+      <td>${d.municipio}</td>
+      <td style="color:#38bdf8;font-weight:700">${mvFmt(d.votos)}</td>
+      <td>${pctT}</td>
+      <td>${pctV}</td>
+      <td style="text-align:center">
+        <div style="width:80px;height:4px;background:#334155;border-radius:2px;overflow:hidden;display:inline-block;vertical-align:middle">
+          <div style="width:${barW}%;height:100%;background:#38bdf8;border-radius:2px"></div>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('mvResultado').style.display = 'block';
+
+  // Mapa
+  document.getElementById('mvStatus').textContent = '⏳ Carregando mapa...';
+  try {
+    await mvIniciarMapa(dados, totalVotos);
+    document.getElementById('mvStatus').textContent = '';
+  } catch(e) {
+    document.getElementById('mvStatus').textContent = '⚠ Mapa indisponível (sem conexão?)';
+  }
+}
+
+function mvFiltrarTabela() {
+  const f = mvNorm(document.getElementById('mvFiltroMun').value);
+  document.querySelectorAll('#mvTabelaBody tr').forEach(tr => {
+    tr.style.display = mvNorm(tr.getAttribute('data-mun')).includes(f) ? '' : 'none';
+  });
+}
+
+// ── Mapa Leaflet ──
+async function mvIniciarMapa(dados, totalVotos) {
+  // Lazy-load Leaflet
+  if (!mvLeafletLoaded) {
+    await new Promise(res => {
+      if (document.getElementById('leafletCss')) { res(); return; }
+      const link = document.createElement('link');
+      link.id = 'leafletCss'; link.rel = 'stylesheet';
+      link.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+      link.onload = res; link.onerror = res;
+      document.head.appendChild(link);
+    });
+    await new Promise(res => {
+      if (window.L) { res(); return; }
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+      s.onload = res; s.onerror = res;
+      document.head.appendChild(s);
+    });
+    mvLeafletLoaded = true;
+  }
+  let t = 0;
+  while (!window.L && t++ < 30) await new Promise(r => setTimeout(r,100));
+  if (!window.L) return;
+
+  // Criar mapa
+  if (!mvLeaflet) {
+    mvLeaflet = L.map('mapaLeafletEl', {zoomControl:true}).setView([-3.5,-52],6);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+      attribution:'© OpenStreetMap © Carto', subdomains:'abcd', maxZoom:13
+    }).addTo(mvLeaflet);
+  }
+
+  // Carregar dados IBGE uma só vez
+  if (!mvGeoJSON || Object.keys(mvIbgeMuns).length === 0) {
+    const [geoRes, munRes] = await Promise.all([
+      fetch('https://servicodados.ibge.gov.br/api/v3/malhas/estados/PA/municipios?formato=application/geo+json&qualidade=minima'),
+      fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados/15/municipios')
+    ]);
+    mvGeoJSON = await geoRes.json();
+    (await munRes.json()).forEach(m => { mvIbgeMuns[mvNorm(m.nome)] = String(m.id); });
+  }
+
+  if (mvLeafletLayer) mvLeaflet.removeLayer(mvLeafletLayer);
+
+  // codarea → votos
+  const votosMap = {};
+  dados.forEach(d => {
+    const cod = mvIbgeMuns[mvNorm(d.municipio)];
+    if (cod) votosMap[cod] = d.votos;
+  });
+  const maxV = Math.max(...Object.values(votosMap), 1);
+  const codToNome = {};
+  Object.entries(mvIbgeMuns).forEach(([n,c]) => { codToNome[c] = n; });
+
+  mvLeafletLayer = L.geoJSON(mvGeoJSON, {
+    style: ft => {
+      const cod = String(ft.properties.codarea);
+      const v   = votosMap[cod] || 0;
+      if (!v) return {fillColor:'#1a2535', weight:.5, color:'#334155', fillOpacity:.9};
+      const pct = v / maxV;
+      const l   = Math.round(12 + pct * 55);
+      return {fillColor:`hsl(205,${Math.round(70+pct*25)}%,${l}%)`, weight:.5, color:'#0f172a', fillOpacity:.9};
+    },
+    onEachFeature: (ft, layer) => {
+      const cod  = String(ft.properties.codarea);
+      const v    = votosMap[cod] || 0;
+      const nome = codToNome[cod] || cod;
+      const pct  = totalVotos > 0 ? (v/totalVotos*100).toFixed(1) : '–';
+      layer.bindPopup(`<b>${nome}</b><br><b style="color:#0369a1">${mvFmt(v)} votos</b> · ${pct}% do total`);
+      layer.on('mouseover', function() {
+        if (!votosMap[cod]) return;
+        this.setStyle({weight:2, color:'#38bdf8'});
+        this.openPopup();
+      });
+      layer.on('mouseout', function() {
+        mvLeafletLayer.resetStyle(this);
+        this.closePopup();
+      });
+    }
+  }).addTo(mvLeaflet);
+
+  try { mvLeaflet.fitBounds(mvLeafletLayer.getBounds(), {padding:[10,10]}); } catch(e){}
+}
 </script>
 </body>
 </html>
